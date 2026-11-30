@@ -1,18 +1,18 @@
-[tool.poetry]
-name = "lost-stats.github.io"
+[project]
+name = "lost-stats-github-io"
 version = "0.1.0"
-description = ""
-authors = ["Kevin Wilson <khwilson@gmail.com>"]
+description = "Test harness for the code samples on the LOST website"
+authors = [{ name = "Kevin Wilson", email = "khwilson@gmail.com" }]
+requires-python = ">=3.15"
+dependencies = []
 
-[tool.poetry.dependencies]
-python = "^3.8"
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "mistune==3.4.0",
+    "pytest-xdist>=3.8",
+    "black>=26.10",
+]
 
-[tool.poetry.dev-dependencies]
-pytest = "^6.2.3"
-mistune = "3.3.3"
-pytest-xdist = "^2.2.1"
-black = "^24.3"
-
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+[tool.uv]
+package = false

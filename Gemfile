@@ -1,5 +1,5 @@
 source "https://rubygems.org"
-ruby '3.4.2'
+ruby '3.4.13'
 
 gem "rake"
 gem "jekyll", "4.4.0"
