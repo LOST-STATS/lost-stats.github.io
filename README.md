@@ -28,15 +28,13 @@ We have some facilities for testing to make sure that all the code samples in th
 
 ### Requirements
 
-You will first need to install [Docker](https://docs.docker.com/desktop/). You will also need Python 3.8 or above. After this, you will need to run the following commands:
+You will first need to install [Docker](https://docs.docker.com/desktop/). You will also need [uv](https://docs.astral.sh/uv/), which will install the right version of Python for you. After this, you will need to run the following commands:
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install 'mistune==2.0.0rc1' 'py.test==6.1.1' 'pytest-xdist==2.1.0'
+uv sync
 
-docker pull ghcr.io/lost-stats/lost-docker-images/tester-r
-docker pull ghcr.io/lost-stats/lost-docker-images/tester-python
+docker pull ghcr.io/lost-stats/docker-images/tester-r
+docker pull ghcr.io/lost-stats/docker-images/tester-python
 ```
 
 At this point, the docker images will _not_ be updated unless you explicitly repull them.
@@ -46,29 +44,28 @@ At this point, the docker images will _not_ be updated unless you explicitly rep
 After completing the setup, you can simply run
 
 ```
-source venv/bin/activate
-py.test test_samples.py
+uv run pytest test_samples.py
 ```
 
 Note that this will take a _long_ time to run. You can reduce the set of tests run using the `--mdpath` option. For instance, to find and run all the code samples in the `Time_Series` and `Presentation` folders, you can run
 
 ```
-py.test test_samples.py --mdpath Time_Series --mdpath Presentation
+uv run pytest test_samples.py --mdpath Time_Series --mdpath Presentation
 ```
 
 Furthermore, you can run tests in parallel by adding the `-n` parameter:
 
 ```
-py.test test_samples.py -n 3 --mdpath Time_Series
+uv run pytest test_samples.py -n 3 --mdpath Time_Series
 ```
 
 ### Adding dependencies
 
-The docker images in which these tests are run are managed in the [lost-docker-images](https://github.com/lost-stats/lost-docker-images) repo. See instructions there for adding dependencies. After which, you will need to refresh your docker images with:
+The docker images in which these tests are run are managed in the [docker-images](https://github.com/LOST-STATS/docker-images) repo. See instructions there for adding dependencies. After which, you will need to refresh your docker images with:
 
 ```
-docker pull ghcr.io/lost-stats/lost-docker-images/tester-r
-docker pull ghcr.io/lost-stats/lost-docker-images/tester-python
+docker pull ghcr.io/lost-stats/docker-images/tester-r
+docker pull ghcr.io/lost-stats/docker-images/tester-python
 ```
 
 ### Connecting code samples
