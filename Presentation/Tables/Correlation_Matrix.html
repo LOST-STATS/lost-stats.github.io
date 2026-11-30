@@ -130,7 +130,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
       </button><a href="/Model_Estimation/Multilevel_Models/Multilevel_Models.html" class="nav-list-link">Multilevel Models</a><ul class="nav-list"><li class="nav-list-item"><a href="/Model_Estimation/Multilevel_Models/linear_mixed_effects_regression.html" class="nav-list-link">Linear Mixed-Effects Regression</a></li><li class="nav-list-item"><a href="/Model_Estimation/Multilevel_Models/mixed_logit.html" class="nav-list-link">Mixed Logit Model</a></li><li class="nav-list-item"><a href="/Model_Estimation/Multilevel_Models/random_mixed_effects_estimation.html" class="nav-list-link">Random/Mixed Effects in Linear Regression</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="toggle items in Research Design category" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
-      </button><a href="/Model_Estimation/Research_Design/Research_Design.html" class="nav-list-link">Research Design</a><ul class="nav-list"><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/density_discontinuity_test.html" class="nav-list-link">Density Discontinuity Tests for Regression Discontinuity</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/event_study.html" class="nav-list-link">Difference in Differences Event Study</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/instrumental_variables.html" class="nav-list-link">Instrumental Variables</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/regression_discontinuity_design.html" class="nav-list-link">Regression Discontinuity Design</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/synthetic_control_method.html" class="nav-list-link">Synthetic Control</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/two_by_two_difference_in_difference.html" class="nav-list-link">2x2 Difference in Difference</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="toggle items in Statistical Inference category" aria-pressed="false">
+      </button><a href="/Model_Estimation/Research_Design/Research_Design.html" class="nav-list-link">Research Design</a><ul class="nav-list"><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/Causal%20Diagram.html" class="nav-list-link">Causal Diagrams</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/density_discontinuity_test.html" class="nav-list-link">Density Discontinuity Tests for Regression Discontinuity</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/event_study.html" class="nav-list-link">Difference in Differences Event Study</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/instrumental_variables.html" class="nav-list-link">Instrumental Variables</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/regression_discontinuity_design.html" class="nav-list-link">Regression Discontinuity Design</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/synthetic_control_method.html" class="nav-list-link">Synthetic Control</a></li><li class="nav-list-item"><a href="/Model_Estimation/Research_Design/two_by_two_difference_in_difference.html" class="nav-list-link">2x2 Difference in Difference</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="toggle items in Statistical Inference category" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
       </button><a href="/Model_Estimation/Statistical_Inference/Statistical_Inference.html" class="nav-list-link">Statistical Inference</a><ul class="nav-list"><li class="nav-list-item"><a href="/Model_Estimation/Statistical_Inference/Marginal_Effects_in_Nonlinear_Regression.html" class="nav-list-link">Marginal Effects in Nonlinear Regression</a></li><li class="nav-list-item"><a href="/Model_Estimation/Statistical_Inference/linear_hypothesis_tests.html" class="nav-list-link">Linear Hypothesis Tests</a></li><li class="nav-list-item"><a href="/Model_Estimation/Statistical_Inference/nonlinear_hypothesis_tests.html" class="nav-list-link">Nonlinear Hypothesis Tests</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="toggle items in Nonstandard Errors category" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
@@ -193,6 +193,30 @@
 <h1 id="implementation">
     <a href="#implementation" class="anchor-heading" aria-labelledby="implementation"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Implementation
 </h1>
+<h2 id="julia">
+    <a href="#julia" class="anchor-heading" aria-labelledby="julia"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Julia
+</h2>
+<div class="language-julia highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Uncomment the next line to install all the necessary packages</span>
+<span class="c"># import Pkg; Pkg.add(["CSV", "DataFrames", "StatsBase"])</span>
+
+<span class="c"># For the basic correlations calculation the built-in Statistics module is enough</span>
+<span class="c"># We could also do without DataFrames, but stick with them for simplicity and consistency</span>
+<span class="k">using</span> <span class="n">Statistics</span><span class="x">,</span> <span class="n">DataFrames</span><span class="x">,</span> <span class="n">CSV</span>
+
+<span class="c"># Here we download the data set, parse the file with CSV and load into a DataFrame</span>
+<span class="n">mtcars</span> <span class="o">=</span> <span class="n">CSV</span><span class="o">.</span><span class="n">read</span><span class="x">(</span><span class="n">download</span><span class="x">(</span><span class="s">"https://github.com/LOST-STATS/lost-stats.github.io/raw/source/Data/mtcars.csv"</span><span class="x">),</span> <span class="n">DataFrame</span><span class="x">)</span>
+
+<span class="c"># We drop the "model" column containing strings</span>
+<span class="n">select!</span><span class="x">(</span><span class="n">mtcars</span><span class="x">,</span> <span class="n">Not</span><span class="x">(</span><span class="o">:</span><span class="n">model</span><span class="x">))</span>
+
+<span class="c"># The built-in `cor` function computes the Pearson correlation and expects a matrix as the input</span>
+<span class="n">cor_matrix</span> <span class="o">=</span> <span class="n">cor</span><span class="x">(</span><span class="kt">Matrix</span><span class="x">(</span><span class="n">mtcars</span><span class="x">))</span>
+
+<span class="c"># The Spearman and Kendall rank correlation functions are implemented in the StatsBase package</span>
+<span class="k">using</span> <span class="n">StatsBase</span>
+
+<span class="n">cor_spearman</span> <span class="o">=</span> <span class="n">corspearman</span><span class="x">(</span><span class="kt">Matrix</span><span class="x">(</span><span class="n">mtcars</span><span class="x">))</span>
+</code></pre></div></div>
 <h2 id="python">
     <a href="#python" class="anchor-heading" aria-labelledby="python"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Python
 </h2>
@@ -258,7 +282,7 @@
 * To do a pairwise-complete method, use pwcorr
 </span><span class="err">pwcorr</span> <span class="o">*</span><span class="err">
 </span><span class="c1">
-* You can also perform significance tests on the 
+* You can also perform significance tests on the
 * individual correlations using the sig option
 </span><span class="err">pwcorr</span> <span class="o">*</span><span class="err">,</span> <span class="err">sig
 </span><span class="c1">* p-values are below each correlation
