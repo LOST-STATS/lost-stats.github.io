@@ -198,7 +198,10 @@
 <span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="n">plt</span>
 <span class="kn">import</span> <span class="nn">geopandas</span> <span class="k">as</span> <span class="n">gpd</span>
 
-<span class="n">world</span> <span class="o">=</span> <span class="n">gpd</span><span class="p">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">gpd</span><span class="p">.</span><span class="n">datasets</span><span class="p">.</span><span class="n">get_path</span><span class="p">(</span><span class="s">'naturalearth_lowres'</span><span class="p">))</span>
+<span class="n">world</span> <span class="o">=</span> <span class="n">gpd</span><span class="p">.</span><span class="n">read_file</span><span class="p">(</span><span class="s">'https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip'</span><span class="p">)</span>
+<span class="n">world</span> <span class="o">=</span> <span class="n">world</span><span class="p">[[</span><span class="s">'POP_EST'</span><span class="p">,</span> <span class="s">'CONTINENT'</span><span class="p">,</span> <span class="s">'NAME'</span><span class="p">,</span> <span class="s">'ISO_A3'</span><span class="p">,</span> <span class="s">'GDP_MD'</span><span class="p">,</span> <span class="s">'geometry'</span><span class="p">]]</span>
+<span class="n">world</span> <span class="o">=</span> <span class="n">world</span><span class="p">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s">'POP_EST'</span><span class="p">:</span> <span class="s">'pop_est'</span><span class="p">,</span> <span class="s">'CONTINENT'</span><span class="p">:</span> <span class="s">'continent'</span><span class="p">,</span> <span class="s">'NAME'</span><span class="p">:</span> <span class="s">'name'</span><span class="p">,</span>
+                              <span class="s">'ISO_A3'</span><span class="p">:</span> <span class="s">'iso_a3'</span><span class="p">,</span> <span class="s">'GDP_MD'</span><span class="p">:</span> <span class="s">'gdp_md_est'</span><span class="p">})</span>
 
 <span class="n">world</span> <span class="o">=</span> <span class="n">world</span><span class="p">[(</span><span class="n">world</span><span class="p">.</span><span class="n">pop_est</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">world</span><span class="p">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s">"Antarctica"</span><span class="p">)]</span>
 
@@ -208,7 +211,7 @@
 </span><span class="n">world</span><span class="p">.</span><span class="n">plot</span><span class="p">(</span><span class="n">column</span><span class="o">=</span><span class="s">'gdp_per_cap'</span><span class="p">)</span>
 
 <span class="c1"># Much better looking choropleth
-</span><span class="n">plt</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">use</span><span class="p">(</span><span class="s">'seaborn-paper'</span><span class="p">)</span>
+</span><span class="n">plt</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">use</span><span class="p">(</span><span class="s">'seaborn-v0_8-paper'</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="p">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">world</span><span class="p">.</span><span class="n">plot</span><span class="p">(</span><span class="n">column</span><span class="o">=</span><span class="s">'gdp_per_cap'</span><span class="p">,</span>
            <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>

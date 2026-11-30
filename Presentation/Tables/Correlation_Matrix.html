@@ -226,14 +226,14 @@
 <span class="n">d</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s">"https://vincentarelbundock.github.io/Rdatasets/csv/datasets/mtcars.csv"</span><span class="p">)</span>
 
 <span class="c1"># Get the correlation matrix
-</span><span class="n">d</span><span class="p">.</span><span class="n">corr</span><span class="p">()</span>
+</span><span class="n">d</span><span class="p">.</span><span class="n">corr</span><span class="p">(</span><span class="n">numeric_only</span> <span class="o">=</span> <span class="bp">True</span><span class="p">)</span>
 
 <span class="c1"># Default is Pearson but we can do Kendall or Spearman with method
-</span><span class="n">d</span><span class="p">.</span><span class="n">corr</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s">'spearman'</span><span class="p">)</span>
+</span><span class="n">d</span><span class="p">.</span><span class="n">corr</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s">'spearman'</span><span class="p">,</span> <span class="n">numeric_only</span> <span class="o">=</span> <span class="bp">True</span><span class="p">)</span>
 
 <span class="c1"># This approach uses pairwise-complete correlations by default, but we can
 # drop non-complete rows first to do a complete-cases correlation matrix
-</span><span class="n">d</span><span class="p">.</span><span class="n">dropna</span><span class="p">().</span><span class="n">corr</span><span class="p">()</span>
+</span><span class="n">d</span><span class="p">.</span><span class="n">dropna</span><span class="p">().</span><span class="n">corr</span><span class="p">(</span><span class="n">numeric_only</span> <span class="o">=</span> <span class="bp">True</span><span class="p">)</span>
 
 <span class="c1"># If we want significance we'll have to do it one at a time
 # (although we could build a loop to get it for all pairs of columns)

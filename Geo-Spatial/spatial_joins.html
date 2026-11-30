@@ -206,13 +206,17 @@
 <span class="kn">import</span> <span class="nn">geopandas</span> <span class="k">as</span> <span class="n">gpd</span>
 
 <span class="c1"># Grab a world map
-</span><span class="n">world</span> <span class="o">=</span> <span class="n">gpd</span><span class="p">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">gpd</span><span class="p">.</span><span class="n">datasets</span><span class="p">.</span><span class="n">get_path</span><span class="p">(</span><span class="s">'naturalearth_lowres'</span><span class="p">))</span>
+</span><span class="n">world</span> <span class="o">=</span> <span class="n">gpd</span><span class="p">.</span><span class="n">read_file</span><span class="p">(</span><span class="s">'https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip'</span><span class="p">)</span>
+<span class="n">world</span> <span class="o">=</span> <span class="n">world</span><span class="p">[[</span><span class="s">'POP_EST'</span><span class="p">,</span> <span class="s">'CONTINENT'</span><span class="p">,</span> <span class="s">'NAME'</span><span class="p">,</span> <span class="s">'ISO_A3'</span><span class="p">,</span> <span class="s">'GDP_MD'</span><span class="p">,</span> <span class="s">'geometry'</span><span class="p">]]</span>
+<span class="n">world</span> <span class="o">=</span> <span class="n">world</span><span class="p">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s">'POP_EST'</span><span class="p">:</span> <span class="s">'pop_est'</span><span class="p">,</span> <span class="s">'CONTINENT'</span><span class="p">:</span> <span class="s">'continent'</span><span class="p">,</span> <span class="s">'NAME'</span><span class="p">:</span> <span class="s">'name'</span><span class="p">,</span>
+                              <span class="s">'ISO_A3'</span><span class="p">:</span> <span class="s">'iso_a3'</span><span class="p">,</span> <span class="s">'GDP_MD'</span><span class="p">:</span> <span class="s">'gdp_md_est'</span><span class="p">})</span>
 
 <span class="c1"># Plot the map of the world
 </span><span class="n">world</span><span class="p">.</span><span class="n">plot</span><span class="p">()</span>
 
 <span class="c1"># Grab data on cities
-</span><span class="n">cities</span> <span class="o">=</span> <span class="n">gpd</span><span class="p">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">gpd</span><span class="p">.</span><span class="n">datasets</span><span class="p">.</span><span class="n">get_path</span><span class="p">(</span><span class="s">'naturalearth_cities'</span><span class="p">))</span>
+</span><span class="n">cities</span> <span class="o">=</span> <span class="n">gpd</span><span class="p">.</span><span class="n">read_file</span><span class="p">(</span><span class="s">'https://naciscdn.org/naturalearth/110m/cultural/ne_110m_populated_places_simple.zip'</span><span class="p">)</span>
+<span class="n">cities</span> <span class="o">=</span> <span class="n">cities</span><span class="p">[[</span><span class="s">'name'</span><span class="p">,</span> <span class="s">'geometry'</span><span class="p">]]</span>
 
 <span class="c1"># We can plot the cities too - but they're just dots of lat/lon without any
 # context for now
@@ -233,7 +237,7 @@
 # point) with the shapes of countries and determine which city goes in which
 # country (even if it's on the boundary). We use the 'sjoin' function:
 </span>
-<span class="n">cities_with_country</span> <span class="o">=</span> <span class="n">gpd</span><span class="p">.</span><span class="n">sjoin</span><span class="p">(</span><span class="n">cities</span><span class="p">,</span> <span class="n">world</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s">"inner"</span><span class="p">,</span> <span class="n">op</span><span class="o">=</span><span class="s">'intersects'</span><span class="p">)</span>
+<span class="n">cities_with_country</span> <span class="o">=</span> <span class="n">gpd</span><span class="p">.</span><span class="n">sjoin</span><span class="p">(</span><span class="n">cities</span><span class="p">,</span> <span class="n">world</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s">"inner"</span><span class="p">,</span> <span class="n">predicate</span><span class="o">=</span><span class="s">'intersects'</span><span class="p">)</span>
 
 <span class="n">cities_with_country</span><span class="p">.</span><span class="n">head</span><span class="p">()</span>
 <span class="c1">#  name_left                   geometry    pop_est     continent  \
@@ -271,7 +275,7 @@
 </ul>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#Selecting the United States Boundaries, but omitting Alaska, Hawaii, and Puerto Rico for it to be scaled better</span><span class="w">
 
-</span><span class="n">usa</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">us_boundaries</span><span class="p">(</span><span class="n">type</span><span class="o">=</span><span class="s2">"state"</span><span class="p">,</span><span class="w"> </span><span class="n">resolution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"low"</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+</span><span class="n">usa</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">us_states</span><span class="p">(</span><span class="n">resolution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"low"</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
   </span><span class="n">filter</span><span class="p">(</span><span class="o">!</span><span class="n">state_abbr</span><span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s2">"PR"</span><span class="p">,</span><span class="w"> </span><span class="s2">"AK"</span><span class="p">,</span><span class="w"> </span><span class="s2">"HI"</span><span class="p">))</span><span class="w">
 
 </span><span class="c1">#Ohio with high resolution</span><span class="w">

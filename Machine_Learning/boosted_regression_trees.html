@@ -246,7 +246,6 @@
 </span><span class="n">library</span><span class="p">(</span><span class="n">caret</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">glmnet</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">magrittr</span><span class="p">)</span><span class="w">
-</span><span class="n">library</span><span class="p">(</span><span class="n">dummies</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">rpart.plot</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">e1071</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">caTools</span><span class="p">)</span><span class="w">
@@ -262,7 +261,8 @@
 </span><span class="n">set.seed</span><span class="p">(</span><span class="m">101</span><span class="p">)</span><span class="w">
 
 </span><span class="c1"># Load in data</span><span class="w">
-</span><span class="n">carInsurance_train</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"https://raw.githubusercontent.com/LOST-STATS/LOST-STATS.github.io/master/Machine_Learning/Data/boosted_regression_trees/carInsurance_train.csv"</span><span class="p">)</span><span class="w">
+</span><span class="n">carInsurance_train</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"https://raw.githubusercontent.com/LOST-STATS/LOST-STATS.github.io/master/Machine_Learning/Data/boosted_regression_trees/carInsurance_train.csv"</span><span class="p">,</span><span class="w">
+                               </span><span class="n">col_types</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cols</span><span class="p">(</span><span class="n">CallStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">col_character</span><span class="p">(),</span><span class="w"> </span><span class="n">CallEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">col_character</span><span class="p">()))</span><span class="w">
 </span><span class="n">summary</span><span class="p">(</span><span class="n">carInsurance_train</span><span class="p">)</span><span class="w">
 
 </span><span class="c1"># Produce a training and a testing subset of the data</span><span class="w">
@@ -280,9 +280,10 @@
 </span><span class="n">total</span><span class="o">$</span><span class="n">averagetimecall</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="n">as.POSIXct</span><span class="p">(</span><span class="n">total</span><span class="o">$</span><span class="n">CallEnd</span><span class="p">)</span><span class="o">-</span><span class="n">as.POSIXct</span><span class="p">(</span><span class="n">total</span><span class="o">$</span><span class="n">CallStart</span><span class="p">),</span><span class="n">units</span><span class="o">=</span><span class="s2">"secs"</span><span class="p">)</span><span class="w">
 </span><span class="n">time</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">mean</span><span class="p">(</span><span class="n">total</span><span class="o">$</span><span class="n">averagetimecall</span><span class="p">,</span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p>Produce dummy variables as appropriate</p>
-<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">total_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dummy.data.frame</span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
-                                </span><span class="n">dplyr</span><span class="o">::</span><span class="n">select</span><span class="p">(</span><span class="o">-</span><span class="n">CallStart</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">CallEnd</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">Outcome</span><span class="p">))</span><span class="w">
+<p>Drop the columns we won’t use in the model (<code class="language-plaintext highlighter-rouge">gbm</code> handles categorical variables directly, so we don’t need to create dummies)</p>
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">total_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">dplyr</span><span class="o">::</span><span class="n">select</span><span class="p">(</span><span class="o">-</span><span class="n">CallStart</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">CallEnd</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">Outcome</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">as.data.frame</span><span class="p">()</span><span class="w">
 </span><span class="n">summary</span><span class="p">(</span><span class="n">total_df</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 <p>Fill in missing values</p>

@@ -425,7 +425,7 @@
 </span><span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s">r"https://raw.githubusercontent.com/LOST-STATS/LOST-STATS.github.io/master/Model_Estimation/Data/Fixed_Effects_in_Linear_Regression/Scorecard.csv"</span><span class="p">)</span>
 
 <span class="c1"># Set the index for fixed effects
-</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="p">.</span><span class="n">set_index</span><span class="p">([</span><span class="s">'inst_name'</span><span class="p">,</span> <span class="s">'year'</span><span class="p">])</span>
+</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="p">.</span><span class="n">set_index</span><span class="p">([</span><span class="s">'unitid'</span><span class="p">,</span> <span class="s">'year'</span><span class="p">])</span>
 
 <span class="c1"># Calculate and drop the NA Values
 </span><span class="n">data</span><span class="p">[</span><span class="s">'prop_working'</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s">'count_working'</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s">'count_working'</span><span class="p">]</span> <span class="o">+</span> <span class="n">data</span><span class="p">[</span><span class="s">'count_not_working'</span><span class="p">])</span>
