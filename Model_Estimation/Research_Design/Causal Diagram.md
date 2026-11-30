@@ -1,6 +1,7 @@
 ---
 title: Causal Diagrams
-parent: Model_Estimation
+parent: Research Design
+grand_parent: Model Estimation
 has_children: false
 nav_order: 1
 mathjax: false
