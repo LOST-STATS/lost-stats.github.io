@@ -39,13 +39,17 @@ The [**geopandas**](https://geopandas.org/) package is the easiest way to start 
 import geopandas as gpd
 
 # Grab a world map
-world = gpd.read_file(gpd.datasets.get_path('naturalearth_lowres'))
+world = gpd.read_file('https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip')
+world = world[['POP_EST', 'CONTINENT', 'NAME', 'ISO_A3', 'GDP_MD', 'geometry']]
+world = world.rename(columns={'POP_EST': 'pop_est', 'CONTINENT': 'continent', 'NAME': 'name',
+                              'ISO_A3': 'iso_a3', 'GDP_MD': 'gdp_md_est'})
 
 # Plot the map of the world
 world.plot()
 
 # Grab data on cities
-cities = gpd.read_file(gpd.datasets.get_path('naturalearth_cities'))
+cities = gpd.read_file('https://naciscdn.org/naturalearth/110m/cultural/ne_110m_populated_places_simple.zip')
+cities = cities[['name', 'geometry']]
 
 # We can plot the cities too - but they're just dots of lat/lon without any
 # context for now
@@ -66,7 +70,7 @@ cities.plot(ax=base, marker='o', color='red', markersize=5)
 # point) with the shapes of countries and determine which city goes in which
 # country (even if it's on the boundary). We use the 'sjoin' function:
 
-cities_with_country = gpd.sjoin(cities, world, how="inner", op='intersects')
+cities_with_country = gpd.sjoin(cities, world, how="inner", predicate='intersects')
 
 cities_with_country.head()
 #  name_left                   geometry    pop_est     continent  \
@@ -106,7 +110,7 @@ library(GSODR)
 ```r?example=spatial
 #Selecting the United States Boundaries, but omitting Alaska, Hawaii, and Puerto Rico for it to be scaled better
 
-usa <- us_boundaries(type="state", resolution = "low") %>%
+usa <- us_states(resolution = "low") %>%
   filter(!state_abbr %in% c("PR", "AK", "HI"))
 
 #Ohio with high resolution

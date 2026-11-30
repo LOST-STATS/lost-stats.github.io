@@ -88,7 +88,7 @@ Y = np.empty_like(w)
 for t in range(1, len(w)):
     Y[t] = w[t] * np.sqrt((a0 + a1*Y[t-1]**2))
 # fit model
-model = arch_model(Y, vol = "ARCH", rescale = "FALSE")
+model = arch_model(Y, vol = "ARCH", rescale = False)
 model_fit = model.fit()
 print(model_fit.summary)
 ```

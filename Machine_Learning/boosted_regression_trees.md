@@ -82,7 +82,6 @@ library(janitor)
 library(caret)
 library(glmnet)
 library(magrittr)
-library(dummies)
 library(rpart.plot)
 library(e1071)
 library(caTools)
@@ -98,7 +97,8 @@ library(gbm)
 set.seed(101)
 
 # Load in data
-carInsurance_train <- read_csv("https://raw.githubusercontent.com/LOST-STATS/LOST-STATS.github.io/master/Machine_Learning/Data/boosted_regression_trees/carInsurance_train.csv")
+carInsurance_train <- read_csv("https://raw.githubusercontent.com/LOST-STATS/LOST-STATS.github.io/master/Machine_Learning/Data/boosted_regression_trees/carInsurance_train.csv",
+                               col_types = cols(CallStart = col_character(), CallEnd = col_character()))
 summary(carInsurance_train)
 
 # Produce a training and a testing subset of the data
@@ -120,11 +120,12 @@ total$averagetimecall <- as.numeric(as.POSIXct(total$CallEnd)-as.POSIXct(total$C
 time <- mean(total$averagetimecall,na.rm = TRUE)
 ```
 
-Produce dummy variables as appropriate
+Drop the columns we won't use in the model (`gbm` handles categorical variables directly, so we don't need to create dummies)
 
 ```r?example=boosting
-total_df <- dummy.data.frame(total %>%
-                                dplyr::select(-CallStart, -CallEnd, -Id, -Outcome))
+total_df <- total %>%
+  dplyr::select(-CallStart, -CallEnd, -Id, -Outcome) %>%
+  as.data.frame()
 summary(total_df)
 ```
 

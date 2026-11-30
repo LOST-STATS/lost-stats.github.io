@@ -44,7 +44,7 @@ st(mt_tosum)
 # help(sumtable)
 # Some useful ones include out, which designates a file to send the table to
 # (note that HTML tables can be copied straight into Word from an output file)
-sumtable(mt_tosum, out = 'html', file = 'my_summary.html')
+sumtable(mt_tosum, out = 'htmlreturn', file = 'my_summary.html')
 
 # sumtable will handle factor variables as expected,
 # and you can replace variable names with "labels"

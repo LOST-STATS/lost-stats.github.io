@@ -112,10 +112,10 @@ ggplot(df, aes(x = date, y = log(hits), color = name)) +
   # Since we are about to add line labels, we don't need a legend
   theme(legend.position = "none") +
   # Add, from the directlabels package, 
-  # geom_dl, using method = 'last.bumpup' to put the 
+  # geom_dl, using method = list('last.points', 'bumpup') to put the 
   # labels at the end, and make sure that if they intersect, 
   # one is bumped up
-  geom_dl(aes(label = name), method = 'last.bumpup') + 
+  geom_dl(aes(label = name), method = list('last.points', 'bumpup')) + 
   # Extend the x axis so the labels are visible - 
   # Try the graph a few times until you find a range that works
   scale_x_date(limits = c(min(df$date), lubridate::ymd('2019-10-25')))

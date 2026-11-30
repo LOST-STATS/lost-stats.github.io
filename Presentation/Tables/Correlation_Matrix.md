@@ -59,14 +59,14 @@ import numpy as np
 d = pd.read_csv("https://vincentarelbundock.github.io/Rdatasets/csv/datasets/mtcars.csv")
 
 # Get the correlation matrix
-d.corr()
+d.corr(numeric_only = True)
 
 # Default is Pearson but we can do Kendall or Spearman with method
-d.corr(method = 'spearman')
+d.corr(method = 'spearman', numeric_only = True)
 
 # This approach uses pairwise-complete correlations by default, but we can
 # drop non-complete rows first to do a complete-cases correlation matrix
-d.dropna().corr()
+d.dropna().corr(numeric_only = True)
 
 # If we want significance we'll have to do it one at a time
 # (although we could build a loop to get it for all pairs of columns)

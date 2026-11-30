@@ -50,7 +50,7 @@ properties such as passenger age, gender as recorded in the data, and class of c
 # Note that the 'f-strings' used in the print statements below are only available in Python>=3.6.
 from sklearn import tree
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import plot_confusion_matrix
+from sklearn.metrics import ConfusionMatrixDisplay
 import pandas as pd
 
 titanic = pd.read_csv("https://raw.githubusercontent.com/Evanmj7/Decision-Trees/master/titanic.csv",
@@ -103,7 +103,7 @@ test_accuracy = round(clf.score(test[regressors], test[y_var]), 4)
 print(f'Accuracy on test set is {test_accuracy}')
 
 # Show the confusion matrix
-plot_confusion_matrix(clf, test[regressors], test[y_var])
+ConfusionMatrixDisplay.from_estimator(clf, test[regressors], test[y_var])
 
 # Although it won't be the same from run to run, this model scored around 80%
 # out of sample, and has slightly more false positives than false negatives.

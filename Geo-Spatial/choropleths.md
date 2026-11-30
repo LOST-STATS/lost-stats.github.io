@@ -30,7 +30,10 @@ The [**geopandas**](https://geopandas.org/) package is the easiest way to start 
 import matplotlib.pyplot as plt
 import geopandas as gpd
 
-world = gpd.read_file(gpd.datasets.get_path('naturalearth_lowres'))
+world = gpd.read_file('https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip')
+world = world[['POP_EST', 'CONTINENT', 'NAME', 'ISO_A3', 'GDP_MD', 'geometry']]
+world = world.rename(columns={'POP_EST': 'pop_est', 'CONTINENT': 'continent', 'NAME': 'name',
+                              'ISO_A3': 'iso_a3', 'GDP_MD': 'gdp_md_est'})
 
 world = world[(world.pop_est > 0) & (world.name != "Antarctica")]
 
@@ -40,7 +43,7 @@ world['gdp_per_cap'] = 1.0e6 * world.gdp_md_est / world.pop_est
 world.plot(column='gdp_per_cap')
 
 # Much better looking choropleth
-plt.style.use('seaborn-paper')
+plt.style.use('seaborn-v0_8-paper')
 fig, ax = plt.subplots(1, 1)
 world.plot(column='gdp_per_cap',
            ax=ax,
