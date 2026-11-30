@@ -75,16 +75,16 @@ def get_top_level_block_codes(mark: str, location: Path) -> List[CodeBlock]:
     Returns:
         The list of code blocks. May not be in the order they are found in the file
     """
-    markdown = mistune.create_markdown(renderer=mistune.AstRenderer())
+    markdown = mistune.create_markdown(renderer=None)
     ast = markdown(mark)
 
     named_blocks = defaultdict(list)
     unnamed_blocks = []
     for elt in ast:
         if elt.get("type") == "block_code":
-            # N.B. mistune 2.0.0a5 creates an `info` key with value None if the
-            #      info parameter doesn't exist. Thus we can't use `.get()` directly
-            language = elt.get("info") or ""
+            # N.B. mistune 3 stores the fence info string under `attrs`, and the
+            #      key may be missing or None if no language was given
+            language = (elt.get("attrs") or {}).get("info") or ""
             language = language.lower()
 
             language, _, options = language.partition("?")
@@ -96,7 +96,7 @@ def get_top_level_block_codes(mark: str, location: Path) -> List[CodeBlock]:
                 name = ""
 
             block = CodeBlock(
-                code=elt.get("text"),
+                code=elt.get("raw"),
                 language=language,
                 options=doptions,
                 location=location,
