@@ -132,7 +132,7 @@ Next, our steps to do the **fixest**-specific method:
 od <- od %>% mutate(fQuarter = factor(Quarter,
                         levels = c('Q42010','Q12011','Q22011',
                                    'Q32011','Q42011','Q12012')))
-femethod <- feols(Rate ~ i(California, fQuarter, drop = 'Q22011') |
+femethod <- feols(Rate ~ i(fQuarter, California, ref = 'Q22011') |
                     State + Quarter, data = od)
 
 coefplot(femethod, ref = c('Q22011' = 3), pt.join = TRUE)

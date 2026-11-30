@@ -161,9 +161,9 @@ p2 <- ggplot() +
     x = "Date",
     y = "") +
   ## Add a ggplot theme
-  theme_light()
+  theme_light() +
   ## center the chart title
-  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(plot.title = element_text(hjust = 0.5))
 
 p2
 

@@ -53,7 +53,7 @@ We can make this plot a bit more appealing by calling on the customisation featu
 ```python?example=histopy
 import matplotlib.pyplot as plt
 
-plt.style.use('seaborn')
+plt.style.use('seaborn-v0_8')
 
 ax = df['earnings'].plot.hist(density=True, log=True, bins=80)
 ax.set_title('Earnings in the PSID', loc='left')

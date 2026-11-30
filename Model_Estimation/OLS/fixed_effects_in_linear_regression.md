@@ -72,7 +72,7 @@ import numpy as np
 data = pd.read_csv(r"https://raw.githubusercontent.com/LOST-STATS/LOST-STATS.github.io/master/Model_Estimation/Data/Fixed_Effects_in_Linear_Regression/Scorecard.csv")
 
 # Set the index for fixed effects
-data = data.set_index(['inst_name', 'year'])
+data = data.set_index(['unitid', 'year'])
 
 # Calculate and drop the NA Values
 data['prop_working'] = data['count_working']/(data['count_working'] + data['count_not_working'])

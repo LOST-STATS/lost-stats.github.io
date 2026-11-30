@@ -40,7 +40,7 @@ mean_area = np.mean(df['area'])
 
 # This uses pandas' built-in bar plot function, but this uses
 # matplotlib under the hood; any other matplotlib bar graph works the same
-plt.style.use('seaborn')
+plt.style.use('seaborn-v0_8')
 ax = df.plot.bar(y='area', legend=False, ylabel='Area', rot=15)
 ax.set_title('Area of lakes in Manitoba', loc='left')
 
