@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language SYSTEM "language.dtd">
+<!--
+  Stata syntax highlighting for Pandoc / Quarto (KDE syntax-highlighting format).
+  Ported from the Rouge lexer the site used under Jekyll.
+-->
+<language name="Stata" alternativeNames="stata" section="Scientific" version="1"
+          kateversion="5.0" extensions="*.do;*.ado" mimetype="text/x-stata"
+          casesensitive="1" license="MIT">
+  <highlighting>
+    <list name="keywords">
+      <item>while</item>
+      <item>forv</item><item>forva</item><item>forval</item><item>forvalu</item>
+      <item>forvalue</item><item>forvalues</item><item>continue</item>
+      <item>if</item><item>else</item><item>in</item><item>of</item><item>foreach</item>
+      <item>gl</item><item>glo</item><item>glob</item><item>globa</item><item>global</item>
+      <item>loc</item><item>loca</item><item>local</item>
+      <item>tempfile</item><item>tempvar</item><item>tempname</item>
+      <item>var</item><item>varl</item><item>varli</item><item>varlis</item><item>varlist</item>
+      <item>new</item><item>newl</item><item>newli</item><item>newlist</item>
+      <item>num</item><item>numl</item><item>numli</item><item>numlis</item><item>numlist</item>
+      <item>sca</item><item>scal</item><item>scala</item><item>scalar</item>
+      <item>de</item><item>def</item><item>defi</item><item>defin</item><item>define</item>
+      <item>qui</item><item>quie</item><item>quiet</item><item>quietl</item><item>quietly</item>
+      <item>noi</item><item>nois</item><item>noisi</item><item>noisil</item><item>noisily</item>
+      <item>by</item><item>bys</item><item>byso</item><item>bysor</item><item>bysort</item>
+      <item>capture</item><item>cap</item><item>program</item><item>end</item>
+      <item>preserve</item><item>restore</item><item>return</item><item>ereturn</item>
+    </list>
+    <list name="commands">
+      <item>drop</item><item>di</item><item>dis</item><item>display</item><item>dir</item>
+      <item>l</item><item>li</item><item>lis</item><item>list</item>
+      <item>help</item><item>search</item><item>do</item><item>ado</item><item>update</item>
+      <item>adoupdate</item><item>pwd</item><item>cd</item><item>save</item><item>use</item>
+      <item>sysuse</item><item>webuse</item><item>append</item><item>merge</item>
+      <item>compress</item><item>import</item><item>export</item><item>edit</item>
+      <item>describe</item><item>codebook</item><item>browse</item><item>count</item>
+      <item>inspect</item><item>table</item><item>tab</item><item>tabulate</item>
+      <item>su</item><item>sum</item><item>summarize</item>
+      <item>g</item><item>gen</item><item>generate</item><item>replace</item><item>egen</item>
+      <item>rename</item><item>clear</item><item>keep</item><item>sort</item>
+      <item>encode</item><item>decode</item><item>order</item><item>reshape</item>
+      <item>collapse</item><item>log</item><item>notes</item><item>set</item><item>more</item>
+      <item>ssc</item><item>install</item><item>net</item><item>label</item>
+      <item>reg</item><item>regress</item><item>predict</item><item>test</item>
+      <item>margins</item><item>marginsplot</item><item>twoway</item><item>graph</item>
+      <item>scatter</item><item>line</item><item>histogram</item><item>xtset</item>
+      <item>tsset</item><item>xtreg</item><item>logit</item><item>probit</item>
+      <item>ivregress</item><item>reghdfe</item><item>esttab</item><item>estimates</item>
+      <item>eststo</item><item>outreg2</item><item>mata</item>
+    </list>
+    <contexts>
+      <context name="LineStart" attribute="Normal Text" lineEndContext="#stay" fallthroughContext="Normal">
+        <DetectSpaces />
+        <DetectChar char="*" attribute="Comment" context="LineComment" />
+      </context>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#pop">
+        <Detect2Chars char="/" char1="/" attribute="Comment" context="LineComment" />
+        <Detect2Chars char="/" char1="*" attribute="Comment" context="BlockComment" beginRegion="comment" />
+        <Detect2Chars char="`" char1="&quot;" attribute="String" context="CompoundString" />
+        <DetectChar char="&quot;" attribute="String" context="String" />
+        <DetectChar char="`" attribute="Variable" context="LocalMacro" />
+        <RegExpr String="\$\{?[A-Za-z_][A-Za-z0-9_]*\}?" attribute="Variable" />
+        <keyword String="keywords" attribute="Keyword" />
+        <keyword String="commands" attribute="Function" />
+        <Float attribute="Float" />
+        <Int attribute="Decimal" />
+        <AnyChar String="+-*/^&amp;|!~&lt;&gt;=" attribute="Operator" />
+      </context>
+      <context name="LineComment" attribute="Comment" lineEndContext="#pop" />
+      <context name="BlockComment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars char="*" char1="/" attribute="Comment" context="#pop" endRegion="comment" />
+      </context>
+      <context name="String" attribute="String" lineEndContext="#pop">
+        <DetectChar char="\" attribute="String Char" context="Escape" />
+        <DetectChar char="`" attribute="Variable" context="LocalMacro" />
+        <DetectChar char="&quot;" attribute="String" context="#pop" />
+      </context>
+      <context name="CompoundString" attribute="String" lineEndContext="#pop">
+        <Detect2Chars char="&quot;" char1="'" attribute="String" context="#pop" />
+      </context>
+      <context name="Escape" attribute="String Char" lineEndContext="#pop">
+        <RegExpr String="." attribute="String Char" context="#pop" />
+      </context>
+      <context name="LocalMacro" attribute="Variable" lineEndContext="#pop">
+        <DetectChar char="'" attribute="Variable" context="#pop" />
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal" />
+      <itemData name="Keyword" defStyleNum="dsKeyword" />
+      <itemData name="Function" defStyleNum="dsFunction" />
+      <itemData name="Variable" defStyleNum="dsVariable" />
+      <itemData name="Decimal" defStyleNum="dsDecVal" />
+      <itemData name="Float" defStyleNum="dsFloat" />
+      <itemData name="String" defStyleNum="dsString" />
+      <itemData name="String Char" defStyleNum="dsSpecialChar" />
+      <itemData name="Comment" defStyleNum="dsComment" />
+      <itemData name="Operator" defStyleNum="dsOperator" />
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="singleLine" start="//" />
+      <comment name="multiLine" start="/*" end="*/" region="comment" />
+    </comments>
+    <keywords casesensitive="1" />
+  </general>
+</language>

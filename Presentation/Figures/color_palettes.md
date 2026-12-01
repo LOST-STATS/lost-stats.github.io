@@ -7,8 +7,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Color Palettes
-
 Color palettes are a simple way to customize graphs and improve data visualization through increased color ranges and options. There are a multitude of packages that add color palette options for all types of data, including continuous and discrete color palettes.
 
 ## Keep in Mind
@@ -20,7 +18,7 @@ Color palettes are a simple way to customize graphs and improve data visualizati
 ## Also Consider
 
 -   Remember, not all color palette packages can be used in every scenario. Some are better suited for discrete variables while others are better for continuous variables.
--   There are other ways to customize your graphs, such as adding [themes]({{ "/Presentation/Figures/graph_themes.html" | relative_url}}), which conforms your graph to a pre-determined aesthetic based on the function used.
+-   There are other ways to customize your graphs, such as adding [themes](/Presentation/Figures/graph_themes.md), which conforms your graph to a pre-determined aesthetic based on the function used.
 
 # Implementations
 

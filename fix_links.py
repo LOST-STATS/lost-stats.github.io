@@ -21,9 +21,13 @@ def fix_md(path: Path) -> str:
 
         http[s]://lost-stats.github.io/blah
 
-    into::
+    into the site-relative link::
 
-        {{ "/blah" | relative_url }}
+        /blah
+
+    If the link points at a rendered page (``/blah.html``) whose Markdown
+    source exists, link to the source (``/blah.md``) instead so that Quarto
+    checks the link when it builds the site.
 
     Args:
         path: The path to transform
@@ -34,9 +38,16 @@ def fix_md(path: Path) -> str:
     with open(path, "rt") as infile:
         md_file = infile.read()
 
+    def to_relative(match: re.Match) -> str:
+        url = match.group(1)
+        page, sep, fragment = url.partition("#")
+        if page.endswith(".html") and Path(page[1:]).with_suffix(".md").exists():
+            page = page[: -len(".html")] + ".md"
+        return page + sep + fragment
+
     return re.sub(
-        r"http[s]://lost-stats.github.io(/[a-zA-Z0-9/#-&=+_%\.]*)",
-        r'{{ "\1" | relative_url }}',
+        r"https?://lost-stats.github.io(/[a-zA-Z0-9/#-&=+_%\.]*)",
+        to_relative,
         md_file,
     )
 

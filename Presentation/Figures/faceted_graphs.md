@@ -7,8 +7,6 @@ nav_order: 1
 mathjax: false
 ---
 
-# Faceted Graphs
-
 When plotting relationship among variables of interest, one of the useful ways to create visual impact is by way of using facet, which subsets data with faceted variable and creates plots for each of the subset seperately. The result is a panel of subplots, with each subplot depicting the plot for same set of variables. This approach can be especially useful for panel datasets, with the panel variable acting as facet variable and each subplot depicting time series trend of variable of interest.
 
 ## Keep in Mind
@@ -19,7 +17,7 @@ When plotting relationship among variables of interest, one of the useful ways t
 
 ## Also Consider
 
-- It is important to know the basic plotting techniques such as [Bar Graphs]({{ "/Presentation/Figures/bar_graphs.html" | relative_url }}), [Line Graphs]({{ "/Presentation/Figures/line_graph_with_labels_at_the_beginning_or_end.html" | relative_url }}) and [Scatterplot]({{ "/Presentation/Figures/scatterplot_by_group_on_shared_axes.html" | relative_url }}) before learning about faceted graphs as the facets are an addition to the underlying plot such as bar graph, line graph, scatterplot etc.
+- It is important to know the basic plotting techniques such as [Bar Graphs](/Presentation/Figures/bar_graphs.md), [Line Graphs](/Presentation/Figures/line_graph_with_labels_at_the_beginning_or_end.md) and [Scatterplot](/Presentation/Figures/scatterplot_by_group_on_shared_axes.md) before learning about faceted graphs as the facets are an addition to the underlying plot such as bar graph, line graph, scatterplot etc.
 
 
 # Implementations

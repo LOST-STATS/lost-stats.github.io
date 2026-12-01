@@ -1,18 +1,15 @@
 ---
-title: Title of page
+title: Title of page (shown at the top of the page, so don't repeat it as a heading)
 parent: Category
 has_children: false
 nav_order: 1
-mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
-
-# Name of Page (don't put INTRODUCTION here; put the name of the page)
 
 If this is your first time writing a new LOST page, please consider giving the [Contributing](https://lost-stats.github.io/Contributing/Contributing.html) page a look.
 
 INTRODUCTION SECTION
 
-Remember that you can use inline math, e.g. $$x + y$$. In general, you should render variables in math mode ($$X$$, $$Y$$, etc.)
+Remember that you can use inline math, e.g. $x + y$. In general, you should render variables in math mode ($X$, $Y$, etc.)
 
 You can also render math in display mode:
 
@@ -33,7 +30,7 @@ The Introduction, Keep in Mind, and Also Consider sections should be LANGUAGE-AG
 - OR INSTEAD OF THIS TECHNIQUE
 - (E.G. PIE CHART LINKS TO A BAR PLOT AS AN ALTERNATIVE)
 - WITH EXPLANATION
-- INCLUDE LINKS TO OTHER LOST PAGES WITH THE FORMAT [Description]({{ "/Category/page.html" | relative_url }}). Categories include Data_Manipulation, Geo-Spatial, Machine_Learning, Model_Estimation, Presentation, Summary_Statistics, Time_Series, and Other, with subcategories at some points. Check the URL of the page you want to link to on [the published site](https://lost-stats.github.io/).
+- INCLUDE LINKS TO OTHER LOST PAGES WITH THE FORMAT [Description](/Category/page.html). Categories include Data_Manipulation, Geo-Spatial, Machine_Learning, Model_Estimation, Presentation, Summary_Statistics, Time_Series, and Other, with subcategories at some points. Check the URL of the page you want to link to on [the published site](https://lost-stats.github.io/).
 
 # Implementations
 

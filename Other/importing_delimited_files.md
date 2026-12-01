@@ -6,8 +6,6 @@ nav_order: 1
 mathjax: false ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Import a Delimited Data File (CSV, TSV)
-
 Often, data is stored in [delimited files](https://en.wikipedia.org/wiki/Delimiter-separated_values). In delimited files, each record has its own line, but the columns or variables are separated by a character, or delimiter. The most common delimiter used is a comma. As a result, you will often encounter comma-delimited files by their more common name, comma-separated values or CSV files. Importing these files is often the first step of any data analysis project, so we show you how to import CSVs (and other delimited files) below. 
 
 ## Keep in Mind
@@ -18,9 +16,9 @@ Often, data is stored in [delimited files](https://en.wikipedia.org/wiki/Delimit
 
 ## Also Consider
 
-- Before doing this you will probably find it useful to [Set a Working Directory]({{ "/Other/set_a_working_directory.html" | relative_url }})
-- [Import a foreign data file]({{ "/Other/import_a_foreign_data_file.html" | relative_url }})
-- [Import a fixed-width data file]({{ "/Other/import_a_fixed_width_data_file.html" | relative_url }})
+- Before doing this you will probably find it useful to [Set a Working Directory](/Other/set_a_working_directory.md)
+- [Import a foreign data file](/Other/import_a_foreign_data_file.md)
+- [Import a fixed-width data file](/Other/import_a_fixed_width_data_file.html)
 
 # Implementations
 

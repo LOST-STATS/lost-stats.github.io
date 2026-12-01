@@ -12,7 +12,7 @@ Economic theory usually suggests other variables that could help to forecast the
 
 In particular, the method for indicating when one variable possibly causes a response in another is called the **Granger Causality Test**. But be careful and do not get confused with the name. The test does not strictly mean that we have estimated the causal effect of one variable on another. It means that the signal of the first one is a useful predictor of the second.
 
-A variable $$X$$ is said to Granger cause another variable $$Y$$ if $$Y$$ can be better predicted from the past of $$X$$ and $$Y$$ together than the past of $$Y$$ alone, other relevant information being used in the prediction (Pierce, 1977).
+A variable $X$ is said to Granger cause another variable $Y$ if $Y$ can be better predicted from the past of $X$ and $Y$ together than the past of $Y$ alone, other relevant information being used in the prediction (Pierce, 1977).
 
 # Keep in Mind
 
@@ -33,9 +33,9 @@ A variable $$X$$ is said to Granger cause another variable $$Y$$ if $$Y$$ can be
    $$
 
 
-   * $$X_t$$ helps to predict $$Y_t$$ if $$\theta_j \neq 0$$ for some $$j$$.
+   * $X_t$ helps to predict $Y_t$ if $\theta_j \neq 0$ for some $j$.
 
-   * $$Y_t$$ helps to predict $$X_t$$ if $$\theta_j^{\ast} \neq 0$$ for some $$j$$.
+   * $Y_t$ helps to predict $X_t$ if $\theta_j^{\ast} \neq 0$ for some $j$.
 
 4. Use an F test to determine significance of the new variables. Consider the following ADL model:
 
@@ -43,7 +43,7 @@ A variable $$X$$ is said to Granger cause another variable $$Y$$ if $$Y$$ can be
    H_0: \theta_j^{\ast} =0  \quad \text{for all} \quad j = 1,\dots, r \quad \text{by means of F-test}.
    $$
 
-   * Interpretation: $$X$$ **Granger causes** $$Y$$ if it helps to predict $$Y$$, whereas $$Y$$ does not help to predict $$X$$.
+   * Interpretation: $X$ **Granger causes** $Y$ if it helps to predict $Y$, whereas $Y$ does not help to predict $X$.
 
 
 
@@ -135,7 +135,7 @@ ggplot(graphdata, aes(x = time, y = value, group=variable)) +
 It seems that: 
 
 * Both series are stationary (later is check with the ADF test), and
-* Disturbances in variable $$X$$ are visible after periods in $$Y$$ (as expected).
+* Disturbances in variable $X$ are visible after periods in $Y$ (as expected).
 
 ### Check Stationarity
 
@@ -149,14 +149,14 @@ adf.test(X, k=3)
 adf.test(na.omit(Y), k=3) #na.omit() to delete the first 2 periods of lag
 ```
 
-* With a p-value of 0.01 and 0.01 for series $$X$$, and $$Y$$, we assure that both are stationary.
+* With a p-value of 0.01 and 0.01 for series $X$, and $Y$, we assure that both are stationary.
 * No transformation needed for the series.
 
 ### Granger Test
 
 #### Note: `grangertest()` only performs tests for Granger causality in bivariate series.
 
-#### Step 1. $$(Y \sim X)$$
+#### Step 1. $(Y \sim X)$
 
 ```r?example=grangertest
 # If neccesary
@@ -177,7 +177,7 @@ grangertest(Y ~ X, order = 2, data = data)
 ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 ```
 
-#### Step 2. $$(X \sim Y)$$
+#### Step 2. $(X \sim Y)$
 
 ```r?example=grangertest
 grangertest(X ~ Y, order = 2, data = data)
@@ -193,17 +193,17 @@ grangertest(X ~ Y, order = 2, data = data)
 ## 2    194 -2 1.2028 0.3026
 ```
 
-* We see that the effect of lags of number of $$X$$ is highly significant, and conclude that $$X$$ predicts the future of $$Y$$.
+* We see that the effect of lags of number of $X$ is highly significant, and conclude that $X$ predicts the future of $Y$.
 
-* The null hypothesis is not rejected for the converse relationship. Thus, we conclude that $$X$$ Granger causes $$Y$$.
+* The null hypothesis is not rejected for the converse relationship. Thus, we conclude that $X$ Granger causes $Y$.
 
 ### Impulse Response Functions
 
-After establishing that $$X$$ predicts the future of $$Y$$, it is often useful to show exactly how how a shock in $$X$$ in the present will impact $$Y$$ in the future. Impulse response functions are a great way to visualize the magnitude and duration of this impact on $$Y$$.
+After establishing that $X$ predicts the future of $Y$, it is often useful to show exactly how how a shock in $X$ in the present will impact $Y$ in the future. Impulse response functions are a great way to visualize the magnitude and duration of this impact on $Y$.
 
 #### Vector Autoregression
 
-In order to visualize the impulse response function, we first need to transform the $$X$$ and $$Y$$ variables through *Vector Autoregression* (VAR) modeling. In brief, VAR models are a multivariate generalization of scalar autoregressive (AR) models (for more information, see the *AR Models* page). Through a multivariate auto regression, we can use the autoregressive elements of each variable to visualize the granger causality we tested for earlier.
+In order to visualize the impulse response function, we first need to transform the $X$ and $Y$ variables through *Vector Autoregression* (VAR) modeling. In brief, VAR models are a multivariate generalization of scalar autoregressive (AR) models (for more information, see the *AR Models* page). Through a multivariate auto regression, we can use the autoregressive elements of each variable to visualize the granger causality we tested for earlier.
 
 VAR modeling can be done through the **vars** package in R.
 
@@ -225,7 +225,7 @@ model = VAR(data_ts, type = "const")
 
 #### Plotting the IRF
 
-Now that we have created our VAR model, we can plot how a shock to $$X$$ will impact $$Y$$. To do this we will use the `vars::irf()` function and the base R `plot()` function.
+Now that we have created our VAR model, we can plot how a shock to $X$ will impact $Y$. To do this we will use the `vars::irf()` function and the base R `plot()` function.
 
 ```r?example=IRF
 # Create the impulse response function
@@ -236,11 +236,11 @@ plot(model_IRF)
 ```
 ![](Images/Granger_Causality/IRF_X.png)
 
-This plot shows the response in $$Y$$ to a shock in $$X$$. As we would expect from the granger tests we ran earlier, a shock to $$X$$ has a statistically significant effect on $$Y$$. A positive shock to $$X$$ results in a positive shock of similar magnitude in $$Y$$ in the following period.
+This plot shows the response in $Y$ to a shock in $X$. As we would expect from the granger tests we ran earlier, a shock to $X$ has a statistically significant effect on $Y$. A positive shock to $X$ results in a positive shock of similar magnitude in $Y$ in the following period.
 
 ![](Images/Granger_Causality/IFR_Y.png)
 
-This plot shows the response in $$X$$ of a shock to $$Y$$. A shock in $$Y$$ elicits a very small, not statistically significant effect in $$X$$. This is a visual confirmation that $$Y$$ does not Granger cause $$X$$.
+This plot shows the response in $X$ of a shock to $Y$. A shock in $Y$ elicits a very small, not statistically significant effect in $X$. This is a visual confirmation that $Y$ does not Granger cause $X$.
 
 #### References
 

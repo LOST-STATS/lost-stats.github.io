@@ -6,4 +6,3 @@ mathjax: false
 nav_order: 1
 ---
 
-# Figures

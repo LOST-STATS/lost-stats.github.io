@@ -1,13 +1,12 @@
 ---
-title: Combining Datasets
+title: Combining Datasets Overview
+nav_title: Combining Datasets
 parent: Data Manipulation
 has_children: true
 nav_order: 1
 ---
 
-# Combining Datasets Overview
-
-There are two main ways to combine data: [vertically]({{ "/Data_Manipulation/Combining_Datasets/combining_datasets_vertical_combination.html" | relative_url }}) and [horizontally]({{ "/Data_Manipulation/Combining_Datasets/combining_datasets_horizontal_merge_deterministic.html" | relative_url }}). That is, you can want to combine observations (adding new variables) or combine variables (adding new observations). This is perhaps easiest to show visually:
+There are two main ways to combine data: [vertically](/Data_Manipulation/Combining_Datasets/combining_datasets_vertical_combination.md) and [horizontally](/Data_Manipulation/Combining_Datasets/combining_datasets_horizontal_merge_deterministic.md). That is, you can want to combine observations (adding new variables) or combine variables (adding new observations). This is perhaps easiest to show visually:
 
 **Individual Name Info**
 

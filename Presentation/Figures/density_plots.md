@@ -17,7 +17,7 @@ A density plot visualises the distribution of data over a continuous interval (o
 
 ## Also Consider
 
-= You might also want to know how to make a histogram or a line graph, click [Histogram]({{ "/Presentation/Figures/histograms.html" | relative_url }}) or [Line graph]({{ "/Presentation/Figures/line_graphs.html" | relative_url }}) for more information.
+= You might also want to know how to make a histogram or a line graph, click [Histogram](/Presentation/Figures/histograms.md) or [Line graph](/Presentation/Figures/line_graphs.md) for more information.
 
 
 # Implementations
@@ -41,6 +41,8 @@ print(diamonds.head())
 ```
 
 <div>
+
+```{=html}
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -125,6 +127,8 @@ print(diamonds.head())
     </tr>
   </tbody>
 </table>
+```
+
 </div>
 
 ```python?example=densitypy
@@ -174,7 +178,7 @@ Next, in order to make a density plot, we are going to use the `ggplot()` and `g
 ggplot(diamonds, aes(x = price)) +
   geom_density()
 ```
-![Basic density plot]({{ "/Presentation/Figures/Images/density_plot/1.png" | relative_url }})
+![Basic density plot](/Presentation/Figures/Images/density_plot/1.png)
 
 We can always change the color of the density plot using the `col` argument and fill the color inside the density plot using `fill` argument. Furthermore, we can specify the degree of transparency density fill area using the argument `alpha` where `alpha` ranges from 0 to 1.
 
@@ -183,7 +187,7 @@ ggplot(diamonds, aes(x = price))+
   geom_density(fill = "lightblue", col = 'black', alpha = 0.6)
 ```
 
-![Colored density plot]({{ "/Presentation/Figures/Images/density_plot/2.png" | relative_url }})
+![Colored density plot](/Presentation/Figures/Images/density_plot/2.png)
 We can also change the type of line of the density plot as well by adding `linetype=` inside `geom_density()`.
 
 ```r?example=density
@@ -191,7 +195,7 @@ ggplot(diamonds, aes(x = price)) +
   geom_density(fill = "lightblue", col = 'black', linetype = "dashed")
 ```
 
-![Density plot with linetype]({{ "/Presentation/Figures/Images/density_plot/3.png" | relative_url }})
+![Density plot with linetype](/Presentation/Figures/Images/density_plot/3.png)
 Furthermore, you can also combine both histogram and density plots together.
 
 ```r?example=density
@@ -199,7 +203,7 @@ ggplot(diamonds, aes(x = price)) +
   geom_histogram(aes(y = ..density..), colour = "black", fill = "grey45") +
   geom_density(col = "red", size = 1,linetype = "dashed")
 ```
-![Density Plot Overlaid on Histogram]({{ "/Presentation/Figures/Images/density_plot/4.png" | relative_url }})
+![Density Plot Overlaid on Histogram](/Presentation/Figures/Images/density_plot/4.png)
 
 What happen if we want to make multiple densities?
 
@@ -210,7 +214,7 @@ ggplot(data=diamonds, aes(x = price, fill = cut)) +
     geom_density(adjust = 1.5, alpha = .3)
 ```
 
-![multiple]({{ "/Presentation/Figures/Images/density_plot/5.png" | relative_url }})
+![multiple](/Presentation/Figures/Images/density_plot/5.png)
 
 ## Stata
 
@@ -233,7 +237,7 @@ We can build a basic density plot using the `kdensity` subcommand of `twoway`:
 twoway kdensity price, scheme(plotplainblind)
 ```
 
-![Stata Basic Density Plot]({{ "/Presentation/Figures/Images/density_plot/stata_kdensity_basic.png" | relative_url }})
+![Stata Basic Density Plot](/Presentation/Figures/Images/density_plot/stata_kdensity_basic.png)
 
 To overlay densities for multiple variables or multiple groups, it is possible to use the standard `twoway` graph stacking syntax:
 
@@ -257,4 +261,4 @@ set scheme plotplainblind
 mkdensity price, over(cut)
 ```
 
-![Stata By-group Density Plot]({{ "/Presentation/Figures/Images/density_plot/stata_kdensity_group.png" | relative_url }})
+![Stata By-group Density Plot](/Presentation/Figures/Images/density_plot/stata_kdensity_group.png)

@@ -6,19 +6,17 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Autocorrelation Function
-
 Serial correlation, also known as autocorrelation, is the relationship between a variable and lagged versions of itself. Error terms from different time periods of a time series variable being correlated is what we call "serial correlation". Time series data that exhibits autocorrelation is easier to predict and forecast than data that does not.
 
-The process for detecting the presence of serial correlation is fairly straightforward. In effect, you simply check whether a variable is correlated with lagged versions of itself. There are details in that process, but that's the main idea. The "autocorrelation" function checks the correlation between a variable and different lags of itself, typically presented as a graph. It is common to then look at the correlations (or a plot of them) and see which lag lengths have nonzero correlations. There is also the "partial autocorrelation" function, which in the context of a single varaible looks at the correlation between $$Y_t$$ and $$Y_{t-j}$$ while controlling for each of the intermediate lags $$Y_{t-1}, ..., Y_{t-j+1}$$.
+The process for detecting the presence of serial correlation is fairly straightforward. In effect, you simply check whether a variable is correlated with lagged versions of itself. There are details in that process, but that's the main idea. The "autocorrelation" function checks the correlation between a variable and different lags of itself, typically presented as a graph. It is common to then look at the correlations (or a plot of them) and see which lag lengths have nonzero correlations. There is also the "partial autocorrelation" function, which in the context of a single varaible looks at the correlation between $Y_t$ and $Y_{t-j}$ while controlling for each of the intermediate lags $Y_{t-1}, ..., Y_{t-j+1}$.
 
 ## Keep in Mind
 
-- In most languages, there is a dedicated data format for time series data that must be used with time series commands. See [Creating a Time Series Dataset]({{ "/Time_Series/creating_time_series_dataset.html" | relative_url }}). 
+- In most languages, there is a dedicated data format for time series data that must be used with time series commands. See [Creating a Time Series Dataset](/Time_Series/creating_time_series_dataset.md). 
 
 ## Also Consider
 
-- The number of nonzero autocorrelations you find can help inform your choice of time-series model, for example how many autoregressive terms to include in an [AR Model]({{ "/Time_Series/AR-models.html" | relative_url }}).
+- The number of nonzero autocorrelations you find can help inform your choice of time-series model, for example how many autoregressive terms to include in an [AR Model](/Time_Series/AR-models.md).
 - For further reading on serial correlation, [see here](https://www3.nd.edu/~rwilliam/stats2/l26.pdf)
 
 # Implementations

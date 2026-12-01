@@ -7,9 +7,7 @@ nav_order: 2
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Interaction Terms and Polynomials
-
-Regression models generally assume that the outcome variable is a function of an *index*, which is a linear function of the independent variables, for example in [ordinary least squares]({{ "/Model_Estimation/OLS/simple_linear_regression.html" | relative_url }}):
+Regression models generally assume that the outcome variable is a function of an *index*, which is a linear function of the independent variables, for example in [ordinary least squares](/Model_Estimation/OLS/simple_linear_regression.md):
 
 $$
 Y = \beta_0+\beta_1X_1+\beta_2X_2
@@ -31,16 +29,16 @@ $$
 
 ## Keep in Mind
 
-- When you have interaction terms or polynomials, the effect of a variable can no longer be described with a single coefficient, and in some senses the individual coefficients lose meaning without the others. You can understand the effect of a single variable by taking the derivative of the index with respect to that variable. For example, in $$Y = \beta_0+\beta_1X_1+\beta_2X_2 + \beta_3X_1X_2$$, the effect of $$X_2$$ on $$Y$$ is $$\partial Y/\partial X_2 = \beta_2 + \beta_3X_1$$. You must plug in the value of $$X_1$$ to get the effect of $$X_2$$. Or in $$Y = \beta_0+\beta_1X_1+\beta_2X_2 + \beta_3X_2^2 + \beta_4X_2^3$$, the effect of $$X_2$$ is $$\partial Y/\partial X_2 = \beta_2 + 2\beta_3X_2 + 3\beta_4X_2^2$$. You must plug in a value of $$X_2$$ to get the marginal effect of $$X_2$$ at that value.
+- When you have interaction terms or polynomials, the effect of a variable can no longer be described with a single coefficient, and in some senses the individual coefficients lose meaning without the others. You can understand the effect of a single variable by taking the derivative of the index with respect to that variable. For example, in $Y = \beta_0+\beta_1X_1+\beta_2X_2 + \beta_3X_1X_2$, the effect of $X_2$ on $Y$ is $\partial Y/\partial X_2 = \beta_2 + \beta_3X_1$. You must plug in the value of $X_1$ to get the effect of $X_2$. Or in $Y = \beta_0+\beta_1X_1+\beta_2X_2 + \beta_3X_2^2 + \beta_4X_2^3$, the effect of $X_2$ is $\partial Y/\partial X_2 = \beta_2 + 2\beta_3X_2 + 3\beta_4X_2^2$. You must plug in a value of $X_2$ to get the marginal effect of $X_2$ at that value.
 - In almost all cases, if you are including an interaction term, you should also include each of the interacted variables on their own. Otherwise, the coefficients become very difficult to interpret.
 - In almost all cases, if you are including a polynomial, you should include all terms of the polynomial. In other words, include the linear and squared term, not just the squared term.
 
 ## Also Consider
 
-- Interaction terms tend to have low statistical power. Consider performing a [power analysis of interaction terms]({{ "/Other/power_analysis_for_interactions.html" | relative_url }}) before running your analysis.
-- Polynomials are not the only way to model a nonlinear relationship. You could, for example, run one of many kinds of [nonparametric regression]({{ "/Model_Estimation/nonparametric_regression.html" | relative_url }}).
-- You may want to get the [average marginal effects]({{ "/Model_Estimation/average_marginal_effects.html" | relative_url }}) or the [marginal effects at the mean]({{ "/Model_Estimation/GLS/marginal_effects_at_the_mean.html" | relative_url }}) of your variables after running your model.
-- One common way to display the effects of a model with interactions is to graph them. See [marginal effects plots for interactions with continuous variables]({{ "/Presentation/Figures/marginal_effects_plots_for_interactions_with_continuous_variables.html" | relative_url }}) and [Marginal effects plots for interactions with continuous variables]({{ "/Presentation/Figures/marginal_effects_plots_for_interactions_with_categorical_variables.html" | relative_url }})
+- Interaction terms tend to have low statistical power. Consider performing a [power analysis of interaction terms](/Other/power_analysis_for_interactions.html) before running your analysis.
+- Polynomials are not the only way to model a nonlinear relationship. You could, for example, run one of many kinds of [nonparametric regression](/Model_Estimation/nonparametric_regression.html).
+- You may want to get the [average marginal effects](/Model_Estimation/average_marginal_effects.html) or the [marginal effects at the mean](/Model_Estimation/GLS/marginal_effects_at_the_mean.html) of your variables after running your model.
+- One common way to display the effects of a model with interactions is to graph them. See [marginal effects plots for interactions with continuous variables](/Presentation/Figures/marginal_effects_plots_for_interactions_with_continuous_variables.md) and [Marginal effects plots for interactions with continuous variables](/Presentation/Figures/marginal_effects_plots_for_interactions_with_categorical_variables.md)
 
 # Implementations
 
@@ -160,7 +158,7 @@ Say that you want to estimate the model:
 
 $$ y = a_0 + a_1 * x + a_2 * 1/x + e $$
 
-and you want to estimate the marginal effects with respect to $$x$$. You can do this as follows:
+and you want to estimate the marginal effects with respect to $x$. You can do this as follows:
 
 ```stata
 * requires package f_able

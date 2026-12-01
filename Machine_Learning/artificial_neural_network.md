@@ -6,17 +6,15 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Artificial Neural Network
-
 Artificial neural networks are universal function approximators that consist of nodes, each of which does a computation on an input, and layers, which are collections of nodes that have access to the same inputs. There are many variations of neural networks but the most common is the multi-layer perceptron. They can be applied to supervised learning (e.g. regression and classification), unsupervised learning, and reinforcement learning.
 
-As an example, a simple single-layer perceptron for regression with $$M$$ neurons in the hidden layer is defined as
+As an example, a simple single-layer perceptron for regression with $M$ neurons in the hidden layer is defined as
 
 $$ Z_m = \sigma(\alpha_{0m} + \alpha_{m}^TX), \quad m = 1, ..., M $$
 
 $$ f(X) = \beta_0 + \beta^TZ $$
 
-for feature matrix $$X$$ and activation function $\sigma$. A popular choice of activation function is the rectified linear unit, $$\sigma(v) = \max(0, v)$$.
+for feature matrix $X$ and activation function $\sigma$. A popular choice of activation function is the rectified linear unit, $\sigma(v) = \max(0, v)$.
 
 ## Keep in Mind
 

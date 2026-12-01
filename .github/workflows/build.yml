@@ -5,25 +5,22 @@ jobs:
   build_job:
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        ruby: ['3.4.13']
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
         with:
-          ruby-version: ${{ matrix.ruby }}
-          bundler-cache: true
+          version: 1.7.30
 
+      # Quarto reports links to pages that don't exist as warnings while rendering
       - name: Build the page
-        run: bundle exec jekyll build
+        run: quarto render
 
-      - name: Check for broken links
-        run: "bundle exec htmlproofer --assume-extension --allow-hash-href ./_site || true"
+      # Tell GitHub Pages to serve the rendered site as-is rather than running Jekyll
+      - name: Disable Jekyll on GitHub Pages
+        run: touch _site/.nojekyll
 
       - name: Push to GH Pages
         uses: JamesIves/github-pages-deploy-action@v4

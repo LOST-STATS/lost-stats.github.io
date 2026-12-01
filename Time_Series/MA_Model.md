@@ -1,12 +1,11 @@
 ---
-title: MA Models
+title: Moving Average (MA) Models
+nav_title: MA Models
 parent: Time Series
 has_children: false
 mathjax: true
 nav_order: 1
 ---
-
-# Moving Average (MA) Models
 
 Moving Average Models are a common method for modeling linear processes that exhibit serial correlation. This can take many forms, but an easy example is weather patterns.
 
@@ -19,14 +18,14 @@ $$
 
 ## Definition
 
-Let $$\epsilon_t \sim N(0, \sigma^2_{\epsilon})$$. A moving average
+Let $\epsilon_t \sim N(0, \sigma^2_{\epsilon})$. A moving average
 process, which is denoted MA(q), take the form as:
 
 $$
 y_t = \mu + \epsilon_t + \theta_1 \epsilon_{t-1} + ... + \theta_q \epsilon_{t-q}
 $$
 
-Note that a MA(q) process has *q lagged $$\epsilon$$ terms*. Thus a MA(1)
+Note that a MA(q) process has *q lagged $\epsilon$ terms*. Thus a MA(1)
 process would take the form:
 
 $$
@@ -46,7 +45,7 @@ $$
 $$
 Var(y_t) = Var(\mu + \epsilon_t + \theta_1 \epsilon_{t-1}) = (1 + \theta_1^2) * \sigma^2_{\epsilon}  $$
 
-3. The covariance between $$y_t$$ and $$y_{t-q}$$ is decreasing as $$q \to \infty$$.
+3. The covariance between $y_t$ and $y_{t-q}$ is decreasing as $q \to \infty$.
 
 $$
 Cov(y_t, y_{t-1}) = E(y_t*y_{t-1}) - E(y_t)E(y_{t-1}) \\
@@ -82,7 +81,7 @@ Begin by importing and loading necessary packages into your work environment.
 using StateSpaceModels, LinearAlgebra, ShiftedArrays
 ```
 
-We may simulate an MA(3) model, where the MA coefficients are set to $$\theta_1 = 0.5$$, $$\theta_2 = 0.3$$, and $$\theta_3 = 0.2$$. 
+We may simulate an MA(3) model, where the MA coefficients are set to $\theta_1 = 0.5$, $\theta_2 = 0.3$, and $\theta_3 = 0.2$. 
 
 ```julia 
 # Set parameters 

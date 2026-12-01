@@ -1,5 +1,6 @@
-# Home
-
+---
+title: "Home"
+---
 Welcome to the **Library of Statistical Techniques** (LOST)!
 
 LOST is a publicly-editable website with the goal of making it easy to execute statistical techniques in statistical software.

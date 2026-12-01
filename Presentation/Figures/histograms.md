@@ -7,13 +7,11 @@ mathjax: true
 nav_order: 1
 ---
 
-# Histograms
-
 *Histograms* are an indespensible tool of research across disciplines. They offer a helpful way to represent the distribution of a variable of interest. Specifically, their function is to record how frequently data values fall within pre-specified ranges called "bins." Such visual representations can help researchers easily detect whether their data are distributed in a skewed or symmetric way, and can help detect outliers.
 
 Despite being such a popular tool for scientific research, choosing the bin width (alternatively, number of bins) is ultimately a choice by the researcher. Histograms are intended to convey information about the variable, and choosing the "right" bin size to convey the information helpfully can be something of an art.
 
-The relationship between bin width $$h$$ and the number of bins $$k$$ is given by:
+The relationship between bin width $h$ and the number of bins $k$ is given by:
 
 $$
 k = \frac{ \max x - \min x}{h}
@@ -23,7 +21,7 @@ For this reason, statistical softwares such as R and Stata will often accept eit
 
 ## Histogram vs. bar graph
 
-Because histograms represent data frequency using rectangular bars, they might be mistaken for [bar graphs]({{ "/Presentation/Figures/bar_graphs.html" | relative_url }}) at first glance. Whereas bar graphs (sometimes called bar charts) plot values for *categorical* data, histograms represent the distribution of continuous variables such as income, height, weight, etc.
+Because histograms represent data frequency using rectangular bars, they might be mistaken for [bar graphs](/Presentation/Figures/bar_graphs.md) at first glance. Whereas bar graphs (sometimes called bar charts) plot values for *categorical* data, histograms represent the distribution of continuous variables such as income, height, weight, etc.
 
 # Implementations
 

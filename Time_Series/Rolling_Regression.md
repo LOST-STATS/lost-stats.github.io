@@ -6,8 +6,6 @@ mathjax: true
 nav_order: 1
 ---
 
-# Rolling Regression
-
 Rolling regressions are one of the simplest models for
 analysing changing relationships among variables overtime. They use linear regression but allow the data set used to change over time. In most linear regression models, parameters are
 assumed to be time-invariant and thus should not change overtime.
@@ -67,6 +65,7 @@ df['target'] = y
 df.head()
 ```
 
+```{=html}
 <table border="1" class="dataframe">
 <thead>
 <tr style="text-align: right;">
@@ -156,6 +155,7 @@ target
 </tr>
 </tbody>
 </table>
+```
 
 Now let’s fit the model using a formula and a `window` of 25 steps.
 
@@ -171,6 +171,7 @@ using `model.params`. Here are the params for time steps 20 to 30:
 model.params[20:30]
 ```
 
+```{=html}
 <table border="1" class="dataframe">
 <thead>
 <tr style="text-align: right;">
@@ -297,6 +298,7 @@ NaN
 </tr>
 </tbody>
 </table>
+```
 
 Note that there aren’t parameters for entries between 0 and 23 because
 our window is 25 steps wide. We can easily look at how any of the

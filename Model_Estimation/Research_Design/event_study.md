@@ -1,14 +1,12 @@
 ---
-title: Difference in Differences Event Study
+title: Difference-in-Differences Event Study / Dynamic Difference-in-Differences
+nav_title: Difference in Differences Event Study
 grand_parent: Model Estimation
 parent: Research Design
 has_children: false
 nav_order: 1
 mathjax: true
 ---
-
-
-# Difference-in-Differences Event Study / Dynamic Difference-in-Differences
 
 A Difference-in-Difference (DID) event study, or a Dynamic DID model, is a useful tool in evaluating treatment effects of the pre- and post- treatment periods in your respective study. However, since treatment can be staggered --- where the treatment group are treated at different time periods --- it might be challenging to create a clean event study. We will try to address these issues explicitly in the implementation examples that follow.
 
@@ -22,13 +20,13 @@ $$
 
 Where:
 
- - $$treat_{sk}$$ is a dummy variable, equaling 1 if the observation's periods relative to the group $$g$$'s first treated period is the same value as `k`; 0 otherwise (and 0 for all never-treated groups).
+ - $treat_{sk}$ is a dummy variable, equaling 1 if the observation's periods relative to the group $g$'s first treated period is the same value as `k`; 0 otherwise (and 0 for all never-treated groups).
 
- - $$T_0$$ and $$T_1$$ are the lowest and highest number of leads and lags to consider surrouning the treatment period, respectively.
+ - $T_0$ and $T_1$ are the lowest and highest number of leads and lags to consider surrouning the treatment period, respectively.
 
- - $$X`$$ are controls
+ - $X`$ are controls
 
- - $$\phi$$ and $$\gamma$$ are state and time fixed effects
+ - $\phi$ and $\gamma$ are state and time fixed effects
 
  - Estimation is generally performed with standard errors clustered at the group level
 
@@ -36,7 +34,7 @@ Important notes on the regression:
 
 - The point of the regression is to show for each period before and after treatment that the coefficients on the pre-treated periods are statistically insignificant
 
-- Showing the control and treated groups are statistically the same before treatment ($$\beta_k=0$$ for $$k < 0$$) supports, though does not prove, the parallel trends assumption in DID estimation.
+- Showing the control and treated groups are statistically the same before treatment ($\beta_k=0$ for $k < 0$) supports, though does not prove, the parallel trends assumption in DID estimation.
 
 - One of the time periods must be dropped to avoid perfect multicollinearity (as in most fixed-effects setups). In most event studies, the -1 time lag is used as the dropped reference.
 
@@ -46,7 +44,7 @@ Mechanically, an event study is a graphical illustration of the point estimates 
 
 ## Also Consider
 
-- [2x2 Difference-in-Differences]({{ "/Model_Estimation/Research_Design/two_by_two_difference_in_difference.html" | relative_url }})
+- [2x2 Difference-in-Differences](/Model_Estimation/Research_Design/two_by_two_difference_in_difference.md)
 - A great resource for learning more about DID and event study theory is at [Causal Inference: The Mixtape](https://mixtape.scunning.com/difference-in-differences.html#providing-evidence-for-parallel-trends-through-event-studies-and-parallel-leads).
 
 # Implementations

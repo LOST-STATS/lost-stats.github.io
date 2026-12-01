@@ -7,9 +7,7 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Random/Mixed Effects in Linear Regression
-
-In panel data, we often have to deal with unobserved heterogeneity among the units of observation that are observed over time. If we assume that the unobserved heterogeneity is uncorrelated with the independent variables, we can use random effects model. Otherwise, we may consider [fixed effects]({{ "/Model_Estimation/OLS/fixed_effects_in_linear_regression.html" | relative_url }}). In practice, random effects and fixed effects are often combined to implement a mixed effects model. Mixed refers to the fact that these models contain both fixed, and random effects.
+In panel data, we often have to deal with unobserved heterogeneity among the units of observation that are observed over time. If we assume that the unobserved heterogeneity is uncorrelated with the independent variables, we can use random effects model. Otherwise, we may consider [fixed effects](/Model_Estimation/OLS/fixed_effects_in_linear_regression.md). In practice, random effects and fixed effects are often combined to implement a mixed effects model. Mixed refers to the fact that these models contain both fixed, and random effects.
 
 For more information, see [Wikipedia: Random Effects Model](https://en.wikipedia.org/wiki/Random_effects_model)
 
@@ -22,18 +20,18 @@ For more information, see [Wikipedia: Random Effects Model](https://en.wikipedia
 
 ## Also Consider
 
-  - Consider [Fixed effects]({{ "/Model_Estimation/OLS/fixed_effects_in_linear_regression.html" | relative_url }})
+  - Consider [Fixed effects](/Model_Estimation/OLS/fixed_effects_in_linear_regression.md)
     if unobserved heterogeneity and independent variables are correlated or if only within-variation is desired.
   - [Hauman Tests](https://en.wikipedia.org/wiki/Durbin%E2%80%93Wu%E2%80%93Hausman_test) are often used to inform us about the appropiateness of fixed effects models vs. random effects models in which only the intercept is random.
-  - [Clustering your error]({{ "Model_Estimation/Statistical_Inference/Nonstandard_Errors/clustered_se.html" | relative_url }})
+  - [Clustering your error](/Model_Estimation/Statistical_Inference/Nonstandard_Errors/clustered_se.md)
 
 # Implementations
 
-We continue from our the example in [Fixed effects]({{ "/Model_Estimation/OLS/fixed_effects_in_linear_regression.html" | relative_url }}). In that example we estimated a fixed effect model of the form:
+We continue from our the example in [Fixed effects](/Model_Estimation/OLS/fixed_effects_in_linear_regression.md). In that example we estimated a fixed effect model of the form:
 
 $$ earnings_{it} = \beta_0 + \beta_1 prop\_ working_{it} + \delta_t + \delta_i + \epsilon_{it} $$
 
-That is, average earnings of graduates of an institution depends on proportion employed, after controlling for time and institution fixed effects. But, some institutions have one observation, and the average number of observations is 5.1. We may be worried about the precision of our estimates. So, we may choose to use random effects for intercepts by institution to estimate the model even if we think $$corr(prop\_ working_{it}, \delta_{i}) \ne 0$$. That is, we choose possiblity of bias over variance.
+That is, average earnings of graduates of an institution depends on proportion employed, after controlling for time and institution fixed effects. But, some institutions have one observation, and the average number of observations is 5.1. We may be worried about the precision of our estimates. So, we may choose to use random effects for intercepts by institution to estimate the model even if we think $corr(prop\_ working_{it}, \delta_{i}) \ne 0$. That is, we choose possiblity of bias over variance.
 
 ## R
 

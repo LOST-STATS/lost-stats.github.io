@@ -1,14 +1,13 @@
 ---
-title: AR Models
+title: Autoregressive (AR) Models
+nav_title: AR Models
 parent: Time Series
 has_children: false
 mathjax: true
 nav_order: 1
 ---
 
-# Autoregressive (AR) Models
-
-Autoregressive (AR) models are fundamental to time series analysis. They are estimated via regressing a variable on one or more of its lagged values. That is, AR models take the form: $$Y_t = c + \sum_{i = 1}^{p} \beta_i Y_{t-i} + \epsilon_t $$ Where we say p is the *order* of our auto regression. Their estimation in statistical software packages is generally straightforward.
+Autoregressive (AR) models are fundamental to time series analysis. They are estimated via regressing a variable on one or more of its lagged values. That is, AR models take the form: $Y_t = c + \sum_{i = 1}^{p} \beta_i Y_{t-i} + \epsilon_t$ Where we say p is the *order* of our auto regression. Their estimation in statistical software packages is generally straightforward.
 
 For additional information, see [Wikipedia: Autoregressive model](https://en.wikipedia.org/wiki/Autoregressive_model).
 
@@ -19,7 +18,7 @@ For additional information, see [Wikipedia: Autoregressive model](https://en.wik
 
 # Implementations
 
-Following the [instructions]({{ "/Time_Series/creating_time_series_dataset.html" | relative_url }}) for creating and formatting Time Series Data, we will use quaterly GDP data downloaded from [FRED](https://fred.stlouisfed.org/series/GDPC1) as an example.
+Following the [instructions](/Time_Series/creating_time_series_dataset.md) for creating and formatting Time Series Data, we will use quaterly GDP data downloaded from [FRED](https://fred.stlouisfed.org/series/GDPC1) as an example.
 
 ## Julia
 
@@ -65,7 +64,7 @@ $$
 y_t = \delta_0 + \delta_1 t + \phi_1 y_{t-1} + \ldots + \phi_p y_{t-p} + \sum_{i=1}^{s-1} \gamma_i d_i + \sum_{j=1}^{m} \kappa_j x_{t,j} + \epsilon_t.
 $$
 
-where $$d_i$$ are seasonal dummies, $$x_{t,j}$$ are exogenous regressors, and the $$\phi_p$$ are the coefficients of the auto-regressive components of the model.
+where $d_i$ are seasonal dummies, $x_{t,j}$ are exogenous regressors, and the $\phi_p$ are the coefficients of the auto-regressive components of the model.
 
 Using GDP data, let’s fit an auto-regressive model of order 1, an AR(1), with `AutoReg`:
 

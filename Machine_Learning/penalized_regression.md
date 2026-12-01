@@ -6,37 +6,35 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Penalized Regression
-
 When running a regression, especially one with many predictors, the results have a tendency to overfit the data, reducing out-of-sample predictive properties. 
 
 Penalized regression eases this problem by forcing the regression estimator to shrink its coefficients towards 0 in order to avoid the "penalty" term imposed on the coefficients. This process is closely related to the idea of Bayesian shrinkage, and indeed standard penalized regression results are equivalent to regression performed using [certain Bayesian priors](https://amstat.tandfonline.com/doi/abs/10.1198/016214508000000337?casa_token=DE6O93Bz7uUAAAAA:Ff_MiPXvPH32NA2hnGtZtqb8grXEiEqF0fdO3B0p_a6wOaqRciCZ4ASwxn69gdOb93Lbt-HSyK1o4As).
 
-Regular OLS selects coefficients $$\hat{\beta}$$ to minimize the sum of squared errors:
+Regular OLS selects coefficients $\hat{\beta}$ to minimize the sum of squared errors:
 
 $$
 \min\sum_i(y_i - X_i\hat{\beta})^2
 $$
 
-Non-OLS regressions similarly select coefficients to minimize a similar objective function. Penalized regression adds a penalty term $$\lambda\lVert\beta\rVert_p$$ to that objective function, where $$\lambda$$ is a tuning parameter that determines how harshly to penalize coefficients, and $$\lVert\beta\rVert_p$$ is the $$p$$-norm of the coefficients, or $$\sum_j\lvert\beta\rvert^p$$.
+Non-OLS regressions similarly select coefficients to minimize a similar objective function. Penalized regression adds a penalty term $\lambda\lVert\beta\rVert_p$ to that objective function, where $\lambda$ is a tuning parameter that determines how harshly to penalize coefficients, and $\lVert\beta\rVert_p$ is the $p$-norm of the coefficients, or $\sum_j\lvert\beta\rvert^p$.
 
 $$
 \min\left(\sum_i(y_i - X_i\hat{\beta})^2 + \lambda\left\lVert\beta\right\rVert_p \right)
 $$
 
-Typically $$p$$ is set to 1 for LASSO regression (least absolute shrinkage and selection operator), which has the effect of tending to set coefficients to 0, i.e. model selection, or to 2 for Ridge Regression. Elastic net regression provides a weighted mix of LASSO and Ridge penalties, commonly referring to the weight as $$\alpha$$. 
+Typically $p$ is set to 1 for LASSO regression (least absolute shrinkage and selection operator), which has the effect of tending to set coefficients to 0, i.e. model selection, or to 2 for Ridge Regression. Elastic net regression provides a weighted mix of LASSO and Ridge penalties, commonly referring to the weight as $\alpha$. 
 
 ## Keep in Mind
 
 - To avoid being penalized for a constant term, or by differences in scale between variables, it is a very good idea to standardize each variable (subtract the mean and divide by the standard deviation) before running a penalized regression.
 - Penalized regression can be run for logit and other kinds of regression, not just linear regression. Using penalties with general linear models like logit is common.
 - Penalized regression coefficients are designed to improve out-of-sample prediction, but they are biased. If the goal is estimation of a parameter, rather than prediction, this should be kept in mind. A common procedure is to use LASSO to select variables, and then run regular regression models with the variables that LASSO has selected.
-- The $$\lambda$$ parameter is often chosen using cross-validation. Many penalized regression commands include an option to select $$\lambda$$ by cross-validation automatically.
+- The $\lambda$ parameter is often chosen using cross-validation. Many penalized regression commands include an option to select $\lambda$ by cross-validation automatically.
 - LASSO models commonly include variables along with polynomial transformation of those variables and interactions, allowing LASSO to determine which transformations are worth keeping.
 
 ## Also Consider
 
-- If it is not important to estimate coefficients but the goal is simply to predict an outcome, then there are many other [machine learning]({{ "/Machine_Learning/Machine_Learning.html" | relative_url }}) methods that do so, and in some cases can handle higher dimensionality or work with smaller samples.
+- If it is not important to estimate coefficients but the goal is simply to predict an outcome, then there are many other [machine learning](/Machine_Learning/Machine_Learning.md) methods that do so, and in some cases can handle higher dimensionality or work with smaller samples.
 
 # Implementations
 
@@ -66,7 +64,7 @@ formula = ("sepal_length ~ (sepal_width + petal_length + petal_width)**2 - 1")
 y, X = dmatrices(formula, iris)
 ```
 
-Some machine learning algorithms are more performant with data that are scaled before being used. One should be careful when scaling data if using test and training sets; here, we're not worried about a test set though, so we just use the standard scaler (which transforms data to have 0 mean and unit standard deviation) on all of the $$X$$ and $$y$$ data.
+Some machine learning algorithms are more performant with data that are scaled before being used. One should be careful when scaling data if using test and training sets; here, we're not worried about a test set though, so we just use the standard scaler (which transforms data to have 0 mean and unit standard deviation) on all of the $X$ and $y$ data.
 
 
 ```python?example=penreg
@@ -82,7 +80,7 @@ Now we run lasso with cross-validation.
 reg_lasso = LassoCV(cv=10).fit(scale_X, scale_y)
 ```
 
-Let's display the results so we can see for which value of $$\alpha$$ the lowest mean squared error occurred. Note that sklearn uses the convention that $$\alpha$$ (rather than $$\lambda$$) is the shrinkage parameter.
+Let's display the results so we can see for which value of $\alpha$ the lowest mean squared error occurred. Note that sklearn uses the convention that $\alpha$ (rather than $\lambda$) is the shrinkage parameter.
 
 
 ```python?example=penreg
@@ -104,7 +102,7 @@ plt.show()
 ![Finding_alpha_from_CV](Images/penalised_reg_example_py.png)
 
 
-Let's look at the coefficients that are selected with this optimal value of $$\alpha$$ (which you can access via `reg_lasso.alpha_`):
+Let's look at the coefficients that are selected with this optimal value of $\alpha$ (which you can access via `reg_lasso.alpha_`):
 
 
 ```python?example=penreg
@@ -137,6 +135,8 @@ df
 ```
 
 <div>
+
+```{=html}
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -191,6 +191,8 @@ df
     </tr>
   </tbody>
 </table>
+```
+
 </div>
 
 

@@ -7,8 +7,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Graph Annotations
-
 In general, data visualization should be capable of clearly demonstrating something about the underlying data. In many cases, that demonstration can be made clearer by adding annotations to the graph. These could be text annotations that emphasize the point being made, arrows that direct the eye to particularly interesting data, or other things.
 
 This page will demonstrate how to add text and arrow annotations to graphs. Typically, other types of annotations can be added using nearly the same steps - see the relevant documentation, or look for other buttons in cases where point-and-click systems are used.
@@ -20,7 +18,7 @@ This page will demonstrate how to add text and arrow annotations to graphs. Typi
 
 ## Also Consider
 
-- Working with text descriptions on the graph axes with [Formatting Graph Axes]({{ "/Presentation/Figures/formatting_graph_axes.html" | relative_url }}).
+- Working with text descriptions on the graph axes with [Formatting Graph Axes](/Presentation/Figures/formatting_graph_axes.md).
 
 # Implementations
 

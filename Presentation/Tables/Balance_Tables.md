@@ -6,8 +6,6 @@ has_children: false
 nav_order: 1
 ---
 
-# Balance Tables
-
 Balance Tables are a method by which you can statistically compare differences in characteristics between a treatment and control group. Common in experimental work and when using matching estimators, balance tables show if the treatment and control group are 'balanced' and can be seen as similarly 'identical' for comparison of a causal effect. 
 
 ## Keep in Mind

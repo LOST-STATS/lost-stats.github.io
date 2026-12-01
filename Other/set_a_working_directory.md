@@ -6,8 +6,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Set a Working Directory
-
 When you want to refer to files on your computer in your code, for example to load a data file, you can usually refer to them in one of two ways:
 
 - Using an *absolute path*, which starts from the root of the computer. On Windows it would look something like `C:/Users/Name/Documents/MyFile.csv` 
@@ -27,7 +25,7 @@ So, you want to use relative paths in your code. This means you need to know how
 
 ## Also Consider
 
-- [Get a list of files from a directory]({{ "/Other/get_a_list_of_files.html" | relative_url }}).
+- [Get a list of files from a directory](/Other/get_a_list_of_files.md).
 
 # Implementations
 
@@ -82,7 +80,7 @@ If you are using RStudio, there are several other ways to set the working direct
 
 ![Rstudio working directory selection from Session menu](https://github.com/LOST-STATS/lost-stats.github.io/raw/source/Other/Images/rstudio_session_wd.png)
 
-You can also navigate to the folder you want in the Files pane (which is in the bottom-right by default) and select More $$\rightarrow$$ Set as Working Directory.
+You can also navigate to the folder you want in the Files pane (which is in the bottom-right by default) and select More $\rightarrow$ Set as Working Directory.
 
 ![Rstudio working directory selection from Files pane](https://github.com/LOST-STATS/lost-stats.github.io/raw/source/Other/Images/rstudio_pane_wd.PNG)
 
@@ -94,6 +92,6 @@ In Stata, you can use the `cd` command to change working directories.
 cd "C:/My/New/Working/Directory/"
 ```
 
-You can also change the working directory in the File $$\rightarrow$$ Change Working Directory menu, which will pull up your standard operating system folder-picker.
+You can also change the working directory in the File $\rightarrow$ Change Working Directory menu, which will pull up your standard operating system folder-picker.
 
 Additionally, if you open Stata by clicking on a `.do` file saved on your computer, the working directory will automatically be set to whatever folder that `.do` file is saved in.

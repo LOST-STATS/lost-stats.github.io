@@ -118,7 +118,7 @@ ggplot(data = starwars) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-![Styled R Bar Graph]({{ "/Presentation/Figures/Images/bar_plot_graphs/r_bar_graph_2.png" | relative_url }})
+![Styled R Bar Graph](/Presentation/Figures/Images/bar_plot_graphs/r_bar_graph_2.png)
 
 This graph looks much more interpretable to me, though appearences are subjective. Let's look at what we did. First there are two additional parts to our mapping function, `color` and `fill`. The "`color = `" provides an outline color to the bars on the graph, while "`fill = `" provides the color within the bars. The `x` and `y` axis have been renamed, and the graph has been given a title. This was done using the `labs()` function in R. This function has additional options as well which you should explore. Finally we come to the `theme()` function in **ggplot2**. `theme()` has many options to customize any type of graph in R. For this basic tutorial, the `x` values (species) have been rotated so that they are legible compared to our first graph. Congratualtions, you have made your first bar graph in R!
 

@@ -7,8 +7,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Marginal effects plots for interactions with categorical variables
-
 In many contexts, the effect of one variable on another might be allowed to vary. For example, the relationship between income and mortality might be different between someone with no degree, a high school degree, or a college degree.
 
 A marginal effects plot for a categorical interaction displays the effect of $X$ on $Y$ on the y-axis for different values of a categorical variable $Z$ on the x-axis. The plot will often include confidence intervals as well. In some cases the categorical variable may be ordered, so you'd want the $Z$ values to show up in that order.
@@ -19,12 +17,12 @@ A marginal effects plot for a categorical interaction displays the effect of $X$
 
 ## Also Consider
 
-- Consider performing a [power analysis of interaction terms]({{ "/Other/power_analysis_for_interactions.html" | relative_url }}) before running your analysis to see whether you have the statistical power for your interactions
-- [Marginal effects plots for interactions with continuous variables]({{ "/Presentation/Figures/marginal_effects_plots_for_interactions_with_continuous_variables.html" | relative_url }})
+- Consider performing a [power analysis of interaction terms](/Other/power_analysis_for_interactions.html) before running your analysis to see whether you have the statistical power for your interactions
+- [Marginal effects plots for interactions with continuous variables](/Presentation/Figures/marginal_effects_plots_for_interactions_with_continuous_variables.md)
 
 # Implementations
 
-In each of these examples, we will be using data on organ donation rates by state from [Kessler & Roth 2014](https://www.nber.org/papers/w20378). The example is of a [2x2 difference-in-difference model]({{ "/Research_Design/two_by_two_difference_in_difference.html" | relative_url }}) extended to estimate dynamic treatment effects, where treatment is interacted with the number of time periods until/since treatment goes into effect.
+In each of these examples, we will be using data on organ donation rates by state from [Kessler & Roth 2014](https://www.nber.org/papers/w20378). The example is of a [2x2 difference-in-difference model](/Research_Design/two_by_two_difference_in_difference.html) extended to estimate dynamic treatment effects, where treatment is interacted with the number of time periods until/since treatment goes into effect.
 
 All of these examples directly retrieve effect and confidence interval information from the regression by hand rather than relying on a package; packages for graphing interactions often focus on continuous interactions. The original code snippets for the Python, R, and Stata examples comes from the textbook [The Effect](http://nickchk.com/causalitybook.html).
 

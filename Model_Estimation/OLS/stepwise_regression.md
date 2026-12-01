@@ -7,8 +7,6 @@ nav_order: 1
 mathjax: true 
 ---
 
-# Stepwise Regression
-
 When we use multiple explanatory variables to perform regression analysis on a dependent variable, there is a possibility that the problem of multicollinearity will occur. However, multiple linear regression requires that the correlation between the independent variables is not too high, so there is value in a method to eliminate multicollinearity and select the "optimal" regression equation. Stepwise regression is one approach to this. It can automatically help us retain the most important explanatory variables and remove relatively unimportant variables from the model. 
 
 The idea of stepwise regression is to introduce independent variables one by one, and after each independent variable is introduced, the selected variables are tested one by one. If the originally introduced variable is no longer significant due to the introduction of subsequent variables, then delete it. Repeat this process until the regression equation does not introduce insignificant independent variables and does not remove significant independent variables, then the optimal regression equation can be obtained.
@@ -25,7 +23,7 @@ The idea of stepwise regression is to introduce independent variables one by one
 
 ## Also Consider
 
-- [Penalized regression]({{ "/Machine_Learning/penalized_regression.html" | relative_url }}), specifically the LASSO approach to model selection.
+- [Penalized regression](/Machine_Learning/penalized_regression.md), specifically the LASSO approach to model selection.
 
 # Implementations
 

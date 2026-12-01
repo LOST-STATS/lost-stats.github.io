@@ -7,8 +7,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Adding and Labeling a Reference Line 
-
 With a lot of graph types, you may want to add a reference line so that the data can be compared to it. For example, perhaps you have a graph that shows growth over time, and want to have a reference line for "no growth" so you can easily see how far things have come. Or perhaps an event happens at a particular time and you want to mark when the event is. Or maybe you just want it to be easy to compare different categories to a mean.
 
 ## Keep in Mind
@@ -17,11 +15,11 @@ With a lot of graph types, you may want to add a reference line so that the data
 
 ## Also Consider
 
-- This page will show how to place a line but not how to style it. You may want your line to be dashed, or bold, or a different color. In most cases the stylistic controls for your reference line will be the exact same as those for a regular [line graph]({{ "/Presentation/Figures/line_graphs.html" | relative_url }}). See [styling line graphs]({{ "/Presentation/Figures/styling_line_graphs.html" | relative_url }})
+- This page will show how to place a line but not how to style it. You may want your line to be dashed, or bold, or a different color. In most cases the stylistic controls for your reference line will be the exact same as those for a regular [line graph](/Presentation/Figures/line_graphs.md). See [styling line graphs](/Presentation/Figures/styling_line_graphs.md)
 
 # Implementations
 
-These implementations will add a line indicating the mean area to the bar graphs found in [line graph]({{ "/Presentation/Figures/bar_graphs.html" | relative_url }}). They will also show how to place a vertical line, this time at a particular value between the bars, showing how reference lines can be placed on discrete axes as well.
+These implementations will add a line indicating the mean area to the bar graphs found in [line graph](/Presentation/Figures/bar_graphs.md). They will also show how to place a vertical line, this time at a particular value between the bars, showing how reference lines can be placed on discrete axes as well.
 
 ## Python
 

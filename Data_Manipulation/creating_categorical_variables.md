@@ -6,8 +6,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Creating Categorical Variables
-
 Many variables are categorical in nature. Each observation takes one of a set list of values, which are mutually exclusive. We may want to create these variables from raw data, assigning the category based on the values of other variables.
 
 For example, we may create a simplified four or five-category race variable based on a self-reported open-ended "race" question on a survey. Or we may want to create income bins based on splitting up a continuous variable.
