@@ -25,9 +25,27 @@ jobs:
       - name: Check for broken links
         run: "bundle exec htmlproofer --assume-extension --allow-hash-href ./_site || true"
 
-      - name: Push to GH Pages
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/source' && github.event_name == 'push'
         with:
-          folder: _site
-          branch: master
+          path: _site
+
+  deploy:
+    needs: build_job
+    if: github.ref == 'refs/heads/source' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
