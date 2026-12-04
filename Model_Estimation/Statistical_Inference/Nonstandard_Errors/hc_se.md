@@ -1,11 +1,10 @@
 ---
-title: Heteroskedasticity-consistent standard errors
+title: Heteroskedasticity-consistent (HC) standard errors
+nav_title: Heteroskedasticity-consistent standard errors
 parent: Nonstandard Errors
 grand_parent: Statistical Inference ## Optional for indexing
 nav_order: 1
 ---
-
-# Heteroskedasticity-consistent (HC) standard errors
 
 Heteroskedasticity is when the variance of a model's error term is related to the predictors in that model. For more information, see [Wikipedia: Heteroscedasticity](https://en.m.wikipedia.org/wiki/Heteroscedasticity).
 
@@ -13,16 +12,16 @@ Many regression models assume homoskedasticity (i.e. constant variance of the er
 
 ## Keep in Mind
 
-- Robust standard errors are a common way of dealing with heteroskedasticity. However, they make certain assumptions about the form of that heteroskedasticity which may not be true. You may instead want to use [GMM]({{ "/Model_Estimation/generalized_method_of_moments.html" | relative_url }}) instead.
-- For nonlinear models like [Logit]({{ "/Model_Estimation/GLS/logit_model.html" | relative_url }}), heteroskedasticity can bias estimates in addition to messing up standard errors. Simply using a robust covariance matrix will not eliminate this bias. Check the documentation of your nonlinear regression command to see whether its robust-error options also adjust for this bias. If not, consider other ways of dealing with heteroskedasticity besides robust errors.
+- Robust standard errors are a common way of dealing with heteroskedasticity. However, they make certain assumptions about the form of that heteroskedasticity which may not be true. You may instead want to use [GMM](/Model_Estimation/generalized_method_of_moments.html) instead.
+- For nonlinear models like [Logit](/Model_Estimation/GLS/logit_model.md), heteroskedasticity can bias estimates in addition to messing up standard errors. Simply using a robust covariance matrix will not eliminate this bias. Check the documentation of your nonlinear regression command to see whether its robust-error options also adjust for this bias. If not, consider other ways of dealing with heteroskedasticity besides robust errors.
 - There are multiple kinds of robust standard errors, for example HC1, HC2, and HC3. Check in to the kind available to you in the commands you're using.
 
 ## Also Consider
 
-- [Generalized Method of Moments]({{ "/Model_Estimation/generalized_method_of_moments.html" | relative_url }})
-- [Cluster-Robust Standard Errors]({{ "/Model_Estimation/Statistical_Inference/Nonstandard_Errors/clustered_se.html" | relative_url }})
-- [Bootstrap Standard Errors]({{ "/Model_Estimation/Statistical_Inference/Nonstandard_Errors/bootstrap_standard_errors.html" | relative_url }})
-- [Jackknife Standard Errors]({{ "/Model_Estimation/Statistical_Inference/Nonstandard_Errors/jackknife_standard_errors.html" | relative_url }})
+- [Generalized Method of Moments](/Model_Estimation/generalized_method_of_moments.html)
+- [Cluster-Robust Standard Errors](/Model_Estimation/Statistical_Inference/Nonstandard_Errors/clustered_se.md)
+- [Bootstrap Standard Errors](/Model_Estimation/Statistical_Inference/Nonstandard_Errors/bootstrap_standard_errors.html)
+- [Jackknife Standard Errors](/Model_Estimation/Statistical_Inference/Nonstandard_Errors/jackknife_standard_errors.html)
 
 # Implementations
 

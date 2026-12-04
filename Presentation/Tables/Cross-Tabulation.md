@@ -1,5 +1,6 @@
 ---
-title: Cross-Tabulation
+title: Cross Tabulations
+nav_title: Cross-Tabulation
 parent: Tables
 grand_parent: Presentation ## Optional for indexing
 has_children: false
@@ -7,15 +8,13 @@ nav_order: 1
 mathjax: false ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Cross Tabulations
-
 A cross-tabulation is a table that shows the relationship between two or more variables. While more complex models are incredibly important, it is just as useful to quickly understand and present a basic picture of your data. This is where cross-tabulations come in handy, they simplify the data by creating subgroups which can be interpreted at a smaller and more granular scale.
 
 A cross-tabulation is rudimentary form of analysis, and a great starting point for working with relationships between discrete variables. When presenting data for initial qualitative and quantitative analysis it is important to show how distribution of responses and distribution of groups works in the dataset. This can allow you to immediately see where deeper analysis can be used and the patterns within the data. They are specifically useful in both market research and population surveys.
 
 ## Keep in Mind
 
-- Cross-tabulations are generally not appropriate if either of the variables you're looking at is continuous. You may want to consider a [scatterplot]({{ "/Presentation/Figures/Scatterplots.html" | relative_url }}) in this case, or a number of other options.
+- Cross-tabulations are generally not appropriate if either of the variables you're looking at is continuous. You may want to consider a [scatterplot](/Presentation/Figures/Scatterplots.md) in this case, or a number of other options.
 - By default, cross-tabulations count (tabulate) the number of observations in each cell. But it is usually straightforward to have it provide the percentage in each cell instead. Which one you want depends on what question you're trying to answer.
 
 

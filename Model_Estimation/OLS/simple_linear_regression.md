@@ -7,24 +7,22 @@ nav_order: 1
 mathjax: true
 ---
 
-# Simple Linear Regression
-
-Ordinary Least Squares (OLS) is a statistical method that produces a best-fit line between some outcome variable $$Y$$ and any number of predictor variables $$X_1, X_2, X_3, ...$$. These predictor variables may also be called independent variables or right-hand-side variables.
+Ordinary Least Squares (OLS) is a statistical method that produces a best-fit line between some outcome variable $Y$ and any number of predictor variables $X_1, X_2, X_3, ...$. These predictor variables may also be called independent variables or right-hand-side variables.
 
 For more information about OLS, see [Wikipedia: Ordinary Least Squares](https://en.wikipedia.org/wiki/Ordinary_least_squares).
 
 ## Keep in Mind
 
 - OLS assumes that you have specified a true linear relationship.
-- OLS results are not guaranteed to have a causal interpretation. Just because OLS estimates a positive relationship between $$X_1$$ and $$Y$$ does not necessarily mean that an increase in $$X_1$$ will cause $$Y$$ to increase.
+- OLS results are not guaranteed to have a causal interpretation. Just because OLS estimates a positive relationship between $X_1$ and $Y$ does not necessarily mean that an increase in $X_1$ will cause $Y$ to increase.
 - OLS does *not* require that your variables follow a normal distribution.
 
 ## Also Consider
 
-- OLS standard errors assume that the model's error term is [IID](https://en.wikipedia.org/wiki/Independent_and_identically_distributed_random_variables), which may not be true. Consider whether your analysis should use [heteroskedasticity-robust standard errors]({{ "/Model_Estimation/Statistical_Inference/Nonstandard_Errors/hc_se.html" | relative_url }}) or [cluster-robust standard errors]({{ "/Model_Estimation/Statistical_Inference/Nonstandard_Errors/clustered_se.html" | relative_url }}).
-- If your outcome variable is discrete or bounded, then OLS is by nature incorrectly specified. You may want to use [probit]({{ "/Model_Estimation/GLS/probit_model.html" | relative_url }}) or [logit]({{ "/Model_Estimation/GLS/logit_model.html" | relative_url }}) instead for a binary outcome variable, or [ordered probit]({{ "/Model_Estimation/GLS/ordered_probit.html" | relative_url }}) or [ordered logit]({{ "/Model_Estimation/GLS/ordered_logit.html" | relative_url }}) for an ordinal outcome variable.
-- If the goal of your analysis is predicting the outcome variable and you have a very long list of predictor variables, you may want to consider using a method that will select a subset of your predictors. A common way to do this is a [penalized regression method]({{ "/Machine_Learning/penalized_regression.html" | relative_url }}) like LASSO.
-- In many contexts, you may want to include [interaction terms or polynomials]({{ "/Model_Estimation/OLS/interaction_terms_and_polynomials.html" | relative_url }}) in your regression equation.
+- OLS standard errors assume that the model's error term is [IID](https://en.wikipedia.org/wiki/Independent_and_identically_distributed_random_variables), which may not be true. Consider whether your analysis should use [heteroskedasticity-robust standard errors](/Model_Estimation/Statistical_Inference/Nonstandard_Errors/hc_se.md) or [cluster-robust standard errors](/Model_Estimation/Statistical_Inference/Nonstandard_Errors/clustered_se.md).
+- If your outcome variable is discrete or bounded, then OLS is by nature incorrectly specified. You may want to use [probit](/Model_Estimation/GLS/probit_model.md) or [logit](/Model_Estimation/GLS/logit_model.md) instead for a binary outcome variable, or [ordered probit](/Model_Estimation/GLS/ordered_probit.html) or [ordered logit](/Model_Estimation/GLS/ordered_logit.html) for an ordinal outcome variable.
+- If the goal of your analysis is predicting the outcome variable and you have a very long list of predictor variables, you may want to consider using a method that will select a subset of your predictors. A common way to do this is a [penalized regression method](/Machine_Learning/penalized_regression.md) like LASSO.
+- In many contexts, you may want to include [interaction terms or polynomials](/Model_Estimation/OLS/interaction_terms_and_polynomials.md) in your regression equation.
 
 # Implementations
 

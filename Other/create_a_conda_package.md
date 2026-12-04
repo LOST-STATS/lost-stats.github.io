@@ -5,8 +5,6 @@ has_children: false
 nav_order: 1
 ---
 
-# Create a Conda Package (Python)
-
 *Warning* This is a page aimed at git experts at the moment. We welcome suggestions for pushing its difficulty down.
 
 Sometimes there are packages that are available in the Python ecosystem generally but which have not yet been incorporated into the [conda-forge](https://conda-forge.org/) package repository for Anaconda. This page shows you the correct way to install that package into your environment in the interim and how to get that package added to the conda-forge repository.
@@ -90,11 +88,9 @@ In the `build` section, add a key `skip: True  # [py2k]`
 In the `requirements` section:
 * Add a `build` section that looks like this:
 ```yaml
-{% raw %}
 build:
   - {{ compiler('c') }}
   - {{ compiler('cxx') }}
-{% endraw %}
 ```
 * In the `host` section, change the line involving `pip` to `pip >=10`.
 * In the `run` section, remove any references to Cython and pip.

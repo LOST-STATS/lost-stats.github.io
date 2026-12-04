@@ -1,0 +1,68 @@
+project:
+  type: website
+  output-dir: _site
+  # Builds the sidebar (_sidebar.yml) and parent-page child lists
+  # (_children.json) from each page's front matter.
+  pre-render: _scripts/build_nav.py
+  # Globs are scoped to the content directories (which all start with a
+  # capital letter) so Quarto never walks .quarto/, .venv/, or _site/. Walking
+  # .quarto/ while Quarto creates and deletes temp files there can crash
+  # the build.
+  render:
+    - "index.md"
+    - "[A-Z]*/**/*.md"
+    - "!Data/README.md"
+  # Data files and images are linked from pages (and from code samples via
+  # the deployed `master` branch), so publish them alongside the pages.
+  resources:
+    - "favicon.ico"
+    - "[A-Z]*/**/*.csv"
+    - "[A-Z]*/**/*.dta"
+    - "[A-Z]*/**/*.gdt"
+    - "[A-Z]*/**/*.mat"
+    - "[A-Z]*/**/*.xlsx"
+    - "[A-Z]*/**/*.tif"
+    - "[A-Z]*/**/*.nc"
+    - "[A-Z]*/**/*.shp"
+    - "[A-Z]*/**/*.txt"
+    - "[A-Z]*/**/*.R"
+    - "[A-Z]*/**/*.png"
+    - "[A-Z]*/**/*.PNG"
+    - "[A-Z]*/**/*.jpg"
+    - "[A-Z]*/**/*.gif"
+
+metadata-files:
+  - _sidebar.yml
+
+website:
+  title: "LOST"
+  description: "Library of Statistical Techniques"
+  site-url: https://lost-stats.github.io
+  repo-url: https://github.com/lost-stats/lost-stats.github.io
+  repo-branch: source
+  repo-actions: [edit, issue]
+  favicon: favicon.ico
+  search:
+    location: sidebar
+  page-footer:
+    center: "LOST is maintained by volunteer contributors. [Contribute on GitHub](https://github.com/LOST-STATS/lost-stats.github.io)."
+
+format:
+  html:
+    # Pages were written for kramdown's GFM dialect, which (unlike Pandoc
+    # markdown) lets lists and headings start without a preceding blank line.
+    from: markdown+lists_without_preceding_blankline-blank_before_header+autolink_bare_uris+emoji
+    theme:
+      light: cosmo
+      dark: [cosmo, darkly]
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    anchor-sections: true
+    html-math-method: mathjax
+    highlight-style: github
+    syntax-definitions:
+      - _syntax/stata.xml
+    filters:
+      - _filters/code_languages.lua
+      - _filters/children.lua

@@ -6,8 +6,6 @@ parent: Geo-Spatial
 has_children: no
 ---
 
-# Geocoding
-
 **Geocoding** is taking an address (e.g. 1600 Pennsylvania Ave NW, Washington DC 20500) or a name of a place (e.g. The White House) and turning it into a geographic position on the earth's surface. Commonly, the cooridinate system is longitude and latitude but there are other [potential coordinate systems](https://pro.arcgis.com/en/pro-app/help/data/geocoding/introduction-to-finding-places-on-a-map.htm) that can be used.
 
 There are many different types of locations one can geocode including:
@@ -113,7 +111,7 @@ This example will talk specifically about Geocodio and how to use the Goecodio p
 
 4. Once your data is in satisfactory form Geodio allows you to make *appends* which allows you to include information pertaining to the addresses you wish to geocode (e.g. what State Legislative District the address is in or Census ACS Demographic information for the addresses you are geocoding)
 
-5. Finally Geocodio will geocode your addresses and return a downloadable csv file. The cost  and the time of this process depends on the size of your data. For example, 250,000 addresses can be geocoded for $123.75 and will take about an hour to process. For estimates of both cost and time click [here](https://www.geocod.io/pricing/)
+5. Finally Geocodio will geocode your addresses and return a downloadable csv file. The cost  and the time of this process depends on the size of your data. For example, 250,000 addresses can be geocoded for \$123.75 and will take about an hour to process. For estimates of both cost and time click [here](https://www.geocod.io/pricing/)
 
 ## Example
 

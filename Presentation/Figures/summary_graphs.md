@@ -7,8 +7,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Graphing a By-Group or Over-Time Summary Statistic
-
 A common task in exploring or presenting data is looking at by-group summary statistics. This commonly takes the form of a graph where the group is along the x-axis and the summary statistic is on the y-axis. Often this group might be a time period so as to look at changes over time. Producing such a graph requires three things:
 
 1. A decision of what kind of graph will be produced (line graph, bar graph, scatterplot, etc.)
@@ -22,8 +20,8 @@ A common task in exploring or presenting data is looking at by-group summary sta
 
 ## Also Consider
 
-- This page will cover how to calculate the summary statistic in the graph code itself. However, an alternate approach that provides a bit more control and flexibility is to calculate the by-group summary statistic by [collapsing the data set]({{ "/Data_Manipulation/collapse_a_data_set.html" }}) so there is only one observation per group in the data. Then, just make a regular graph of whatever kind you like, with the group along the x-axis, and the summary statistic on the y-axis. See [Line Graphs]({{ "/Presentation/Figures/line_graphs.html" | relative_url }}) or [Bar Graphs]({{ "/Presentation/Figures/bar_graphs.html" | relative_url }}).
-- If you want a version of these graphs that has two groupings - one group along the x-axis and with different bars or lines for another group, see how to graph multiple lines on [Line Graphs]({{ "/Presentation/Figures/line_graphs.html" | relative_url }}) or multiple bars per x-axis point on [Bar Graphs]({{ "/Presentation/Figures/bar_graphs.html" | relative_url }}).
+- This page will cover how to calculate the summary statistic in the graph code itself. However, an alternate approach that provides a bit more control and flexibility is to calculate the by-group summary statistic by [collapsing the data set]({{ "/Data_Manipulation/collapse_a_data_set.html" }}) so there is only one observation per group in the data. Then, just make a regular graph of whatever kind you like, with the group along the x-axis, and the summary statistic on the y-axis. See [Line Graphs](/Presentation/Figures/line_graphs.md) or [Bar Graphs](/Presentation/Figures/bar_graphs.md).
+- If you want a version of these graphs that has two groupings - one group along the x-axis and with different bars or lines for another group, see how to graph multiple lines on [Line Graphs](/Presentation/Figures/line_graphs.md) or multiple bars per x-axis point on [Bar Graphs](/Presentation/Figures/bar_graphs.md).
 
 
 # Implementations

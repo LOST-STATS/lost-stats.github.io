@@ -7,8 +7,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Propensity Score Matching
-
 Propensity Score Matching (PSM) is a non-parametric method of estimating a treatment effect in situations where randomization is not possible. This method comes from [Rosenbaum & Rubin, 1983](https://www.jstor.org/stable/2335942?seq=1) and works by estimating a propensity score which is the predicted probability that someone received treatment based on the explanatory variables of interest. As long as all confounders are included in the propensity score estimation, this reduces bias in observational studies by controlling for variation in treatment that is driven by confounding, essentially attempting to replicate a randomized control trial.
 
 ## Inverse Probability Weighting 
@@ -35,7 +33,7 @@ In this example we will focus on nearest neighbor matching.
 
 ## Checking Balance
 
-Unlike methods like [Entropy Balancing]({{ "/Model_Estimation/Matching/entropy_balancing.html" | relative_url }}) and [Coarsened Exact Matching]({{ "/Model_Estimation/Matching/coarsened_exact_matching.html" | relative_url }}), propensity score approaches do not ensure that the covariates are balanced between the treated and control groups. It is a good idea to check whether decent balance has been achieved, and if it hasn't, go back and modify the model, perhaps adding more matching variables or allowing polynomial terms in the logistic regression, until there is acceptable balance.
+Unlike methods like [Entropy Balancing](/Model_Estimation/Matching/entropy_balancing.md) and [Coarsened Exact Matching](/Model_Estimation/Matching/coarsened_exact_matching.html), propensity score approaches do not ensure that the covariates are balanced between the treated and control groups. It is a good idea to check whether decent balance has been achieved, and if it hasn't, go back and modify the model, perhaps adding more matching variables or allowing polynomial terms in the logistic regression, until there is acceptable balance.
 
 1. Check the balance of the matched sample. That is, see whether the averages (and perhaps variances and other summary statistics) of the covariates are similar in the matched/weighted treated and control groups.
 2. In the case of inverse probability weighting, also check whether the post-weighting propensity score distributions are similar in the treated and control groups.

@@ -7,23 +7,21 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Marginal Effects in Nonlinear Regression
+In [linear regression](/Model_Estimation/OLS/simple_linear_regression.md), the effect of a predictor can be interpreted directly in terms of the outcome variable. For example, in the model $Y = \beta_0 + \beta_1X + \varepsilon$, a one-unit increase in $X$ is associated with a $\beta$-unit change in $Y$.
 
-In [linear regression]({{ "/Model_Estimation/OLS/simple_linear_regression.html" | relative_url }}), the effect of a predictor can be interpreted directly in terms of the outcome variable. For example, in the model $$Y = \beta_0 + \beta_1X + \varepsilon$$, a one-unit increase in $$X$$ is associated with a $$\beta$$-unit change in $$Y$$.
+However, in nonlinear regression, this is no longer the case. For example, if $Y$ is binary and $E(Y=1) = F(\beta_0 + \beta_1X)$ is estimated using a [logit regression](/Model_Estimation/GLS/logit_model.md) as a generalized linear model, then a one-unit increase in $X$ is associated with a $\beta$-unit change in the *index function* which then passes through the logit link function to produce a change in $E(Y=1)$. Confusing!
 
-However, in nonlinear regression, this is no longer the case. For example, if $$Y$$ is binary and $$E(Y=1) = F(\beta_0 + \beta_1X)$$ is estimated using a [logit regression]({{ "/Model_Estimation/GLS/logit_model.html" | relative_url }}) as a generalized linear model, then a one-unit increase in $$X$$ is associated with a $$\beta$$-unit change in the *index function* which then passes through the logit link function to produce a change in $$E(Y=1)$$. Confusing!
-
-Commonly, we would prefer to state our results in terms of changes in the actual dependent variable, which can be more intuitive. Marginal effects are one way of doing this. The *marginal effect* of $$X$$ on $$Y$$ in that logit regression is the relationship between a one-unit change in $$X$$ and the probability that $$Y=1$$. 
+Commonly, we would prefer to state our results in terms of changes in the actual dependent variable, which can be more intuitive. Marginal effects are one way of doing this. The *marginal effect* of $X$ on $Y$ in that logit regression is the relationship between a one-unit change in $X$ and the probability that $Y=1$. 
 
 Marginal effects can be calculated for all sorts of nonlinear models. This page will discuss only logit and probit, but the same concepts (and, often, code, especially for other generalized linear models) work for other nonlinear models.
 
-The marginal effect can be calculated by taking the derivative of the outcome variable with respect to the predictor of interest. This is how effects can be interpreted in general. Even in a linear model like $$Y = \beta_0 + \beta_1X + \varepsilon$$, we can see that $$\partial{Y}/\partial{X} = \beta_1$$, i.e. a one-unit change in $$X$$ is associated with a $$\beta_1$$-unit change in $$Y$$.
+The marginal effect can be calculated by taking the derivative of the outcome variable with respect to the predictor of interest. This is how effects can be interpreted in general. Even in a linear model like $Y = \beta_0 + \beta_1X + \varepsilon$, we can see that $\partial{Y}/\partial{X} = \beta_1$, i.e. a one-unit change in $X$ is associated with a $\beta_1$-unit change in $Y$.
 
-For both probit and logit models in the form $$E(Y=1) = F(\beta_0 + \beta_1X)$$, where $$F()$$ is the link function, the marginal effect can be calculated as
+For both probit and logit models in the form $E(Y=1) = F(\beta_0 + \beta_1X)$, where $F()$ is the link function, the marginal effect can be calculated as
 
 $$\frac{\partial{E(Y=1)}}{\partial X} = \beta_1F(\cdot)(1-F(\cdot))$$
 
-Where $$F(\cdot) = F(\beta_0 + \beta_1X)$$ is the predicted probability that $$Y=1$$ given the predictors in the model. This means that the marginal effect is different for each observation, since  the predicted probability is different for each observation. Also, since $$F(\cdot)(1-F(\cdot))$$ is highest near $$F(\cdot) = .5$$, this means that the marginal effect will be highest for observations with predicted probabilities near .5, and lowest for observations with predicted probabilities near 0 or 1. This makes sense - if you're already predicted to have $$Y = 1$$ with .99 probability, there's not much more room for your probability to increase anyway - the marginal effect must be small!
+Where $F(\cdot) = F(\beta_0 + \beta_1X)$ is the predicted probability that $Y=1$ given the predictors in the model. This means that the marginal effect is different for each observation, since  the predicted probability is different for each observation. Also, since $F(\cdot)(1-F(\cdot))$ is highest near $F(\cdot) = .5$, this means that the marginal effect will be highest for observations with predicted probabilities near .5, and lowest for observations with predicted probabilities near 0 or 1. This makes sense - if you're already predicted to have $Y = 1$ with .99 probability, there's not much more room for your probability to increase anyway - the marginal effect must be small!
 
 The fact that the marginal effect is different for each individual also means that in order to present a *single* marginal effect, you must make a decision about how to combine everyone's effect. There are several common approaches:
 

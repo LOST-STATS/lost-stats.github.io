@@ -6,8 +6,6 @@ nav_order: 1
 mathjax: false ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Random Forest
-
 Random forest is one of the most popular and powerful machine learning algorithms. A random forest works by building up a number of decision trees, each built using a bootstrapped sample and a subset of the variables/features. Each node in each decision tree is a condition on a single feature, selecting a way to split the data so as to maximize predictive accuracy. Each individual tree gives a classification. The average, or vote-counting of that classification across trees provides an overall prediction. More trees in the forest are associated with higher accuracy. A random forest classifier can be used for both classification and regression tasks. In terms of regression, it takes the average of the outputs by different trees. Random forest can work with large datasets with multiple dimensions. However, it may overfit data, especially for regression problems.
 
 ## Keep in Mind
@@ -17,7 +15,7 @@ Random forest is one of the most popular and powerful machine learning algorithm
 
 ## Also Consider
 
-- If you are not familiar with decision tree, please go to the [decision tree page]({{ "/Machine_Learning/decision_trees.html" | relative_url }}) first as decision trees are building blocks of random forests.
+- If you are not familiar with decision tree, please go to the [decision tree page](/Machine_Learning/decision_trees.md) first as decision trees are building blocks of random forests.
 
 # Implementations
 

@@ -19,8 +19,8 @@ The first step in creating the diagram is to identify the treatment and outcome 
 
 ## Also Consider
 
-- [Simple Linear Regression]({{ "/Model_Estimation/OLS/simple_linear_regression.html" | relative_url }}) — once confounders are identified via a causal diagram, they should be added as controls in a regression model to isolate the treatment variable's causal effect on the outcome.
-- [Fixed Effects in Linear Regression]({{ "/Model_Estimation/OLS/fixed_effects_in_linear_regression.html" | relative_url }}) — another common approach to controlling for unobserved confounding variables in a regression model.
+- [Simple Linear Regression](/Model_Estimation/OLS/simple_linear_regression.md) — once confounders are identified via a causal diagram, they should be added as controls in a regression model to isolate the treatment variable's causal effect on the outcome.
+- [Fixed Effects in Linear Regression](/Model_Estimation/OLS/fixed_effects_in_linear_regression.md) — another common approach to controlling for unobserved confounding variables in a regression model.
 
 # Implementations
 

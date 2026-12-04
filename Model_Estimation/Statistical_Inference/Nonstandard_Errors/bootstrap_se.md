@@ -7,9 +7,7 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Bootstrap Standard Errors
-
-Boostrapping is a statistical method that uses random sampling with replacement to determine the sampling variation of an estimate. If you have a data set of size $$N$$, then (in its simplest form) a "bootstrap sample" is a data set that randomly selects $$N$$ rows from the original data, perhaps taking the same row multiple times. In fact, each observation has the same probability of being selected for each bootstrap sample.
+Boostrapping is a statistical method that uses random sampling with replacement to determine the sampling variation of an estimate. If you have a data set of size $N$, then (in its simplest form) a "bootstrap sample" is a data set that randomly selects $N$ rows from the original data, perhaps taking the same row multiple times. In fact, each observation has the same probability of being selected for each bootstrap sample.
 For more information, see [Wikipedia](https://en.wikipedia.org/wiki/Bootstrapping_%28statistics%29).
 
 Bootstrap is commonly used to calculate standard errors. If you produce many bootstrap samples and calculate a statistic in each of them, then under certain conditions, the distribution of that statistic across the bootstrap samples is the sampling distribution of that statistic. So the standard deviation of the statistic across bootstrap samples can be used as an estimate of standard error. This approach is generally used in cases where calculating the analytical standard error of a statistic would be too difficult or impossible.
@@ -81,7 +79,7 @@ plot(boot_results)
 # Optional: print regression table with the bootstrap SEs
 # This uses stargazer, but the method is similar
 # with other table-making packages,
-# see {{ "/Presentation/export_a_formatted_regression_table.html" | relative_url }}
+# see https://lost-stats.github.io/Presentation/Tables/Regression_Tables.html
 library(broom)
 tidy_results <- tidy(boot_results)
 

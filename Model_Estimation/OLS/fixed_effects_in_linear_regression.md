@@ -7,8 +7,6 @@ mathjax: true
 nav_order: 3
 ---
 
-# Fixed Effects in Linear Regression
-
 Fixed effects is a statistical regression model in which the intercept of the regression model is allowed to vary freely across individuals or groups. It is often applied to panel data in order to control for any individual-specific attributes that do not vary across time.
 
 For more information, see [Wikipedia: Fixed Effects Model](https://en.wikipedia.org/wiki/Fixed_effects_model).
@@ -17,12 +15,12 @@ For more information, see [Wikipedia: Fixed Effects Model](https://en.wikipedia.
 
 - To use individual-level fixed effects, you must observe the same person multiple times (panel data).
 - In a linear regression context, fixed effects regression is relatively straightforward, and can be thought of as effectively adding a binary control variable for each individual, or subtracting the within-individual mean of each variable (the "within" estimator). However, you may want to apply fixed effects to other models like logit or probit. This is usually possible (depending on the model), but if you just add a set of binary controls or subtract within-individual means, it won't work very well. Instead, look for a command specifically designed to implement fixed effects for that model.
-- If you are using fixed effects to estimate the causal effect of a variable $$X$$, individuals with more variance in $$X$$ will be weighted more heavily (Gibbons, Serrano, & Urbancic 2019, ungated copy [here](http://gibbons.bio/docs/bfe.pdf)). You may want to consider weighting your regression by the inverse within-individual variance of $$X$$.
+- If you are using fixed effects to estimate the causal effect of a variable $X$, individuals with more variance in $X$ will be weighted more heavily (Gibbons, Serrano, & Urbancic 2019, ungated copy [here](http://gibbons.bio/docs/bfe.pdf)). You may want to consider weighting your regression by the inverse within-individual variance of $X$.
 
 ## Also Consider
 
-- Instead of fixed effects you may want to use random effects, which requires additional assumptions but is statistically more efficient and also allows the individual effect to be modeled using covariates. See [Linear Mixed-Effects Regression]({{ "/Model_Estimation/Multilevel_Models/linear_mixed_effects_regression.html" | relative_url }})
-- You may want to consider [clustering your standard errors]({{ "/Model_Estimation/Statistical_Inference/Nonstandard_Errors/clustered_se.html" | relative_url }}) at the same level as (some or more of) your fixed effects.
+- Instead of fixed effects you may want to use random effects, which requires additional assumptions but is statistically more efficient and also allows the individual effect to be modeled using covariates. See [Linear Mixed-Effects Regression](/Model_Estimation/Multilevel_Models/linear_mixed_effects_regression.md)
+- You may want to consider [clustering your standard errors](/Model_Estimation/Statistical_Inference/Nonstandard_Errors/clustered_se.md) at the same level as (some or more of) your fixed effects.
 
 # Implementations
 

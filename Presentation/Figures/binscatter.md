@@ -24,9 +24,9 @@ Binned scatterplots are a variation on scatterplots that can be useful when ther
 
 ## Also Consider
 
-- [Scatterplots]({{ "/Presentation/Figures/Scatterplots.html" | relative_url}})
-- [Styling Scatterplots]({{ "/Presentation/Figures/Styling_Scatterplots.html" | relative_url }})
-- Binned scatterplots are used frequently used in [Regression Discontinuity]({{ "/Model_Estimation/Research_Design/regression_discontinuity_design.html" | relative_url }}) 
+- [Scatterplots](/Presentation/Figures/Scatterplots.md)
+- [Styling Scatterplots](/Presentation/Figures/Styling_Scatterplots.md)
+- Binned scatterplots are used frequently used in [Regression Discontinuity](/Model_Estimation/Research_Design/regression_discontinuity_design.md) 
 
 
 # Implementations

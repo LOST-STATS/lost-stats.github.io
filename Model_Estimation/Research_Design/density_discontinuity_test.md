@@ -7,9 +7,7 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Density Discontinuity Tests for Regression Discontinuity
-
-The [Regression Discontinuity Design]({{ "/Model_Estimation/Research_Design/regression_discontinuity_design.html" | relative_url }}) can be applied in cases where a running variable (a.k.a. forcing variable) determines treatment, at least partially, and where the treatment assignment changes significantly at a cutoff variable. In sharp designs, there is no treatment if the running variable is to one side of the cutoff, but everyone with a running variable to the other side of the cutoff is treated.
+The [Regression Discontinuity Design](/Model_Estimation/Research_Design/regression_discontinuity_design.md) can be applied in cases where a running variable (a.k.a. forcing variable) determines treatment, at least partially, and where the treatment assignment changes significantly at a cutoff variable. In sharp designs, there is no treatment if the running variable is to one side of the cutoff, but everyone with a running variable to the other side of the cutoff is treated.
 
 Regression discontinuity in all its forms (sharp, fuzzy, kink, etc.) relies on an assumption that the running variable is not being manipulated around the cutoff value. For example, imagine the running variable is a math test score, the treatment is getting to skip a grade in math, and treatment assignment is that you get to skip a grade if your score is above 90 (cutoff). If someone knows they're about to get an 89 and so works extra hard because they know how close they are to the cutoff, or if a grader observes someone getting an 89, decides they're close enough, and fudges their score to be a 90 so they can skip a grade, then the running variable is being manipulated. You can no longer assume that people just on either side of the cutoff are comparable, and the research design falls apart.
 
@@ -23,7 +21,7 @@ There are several ways to perform this test, all of them descending from [McCrar
 
 ## Also Consider
 
-- The page on [Regression Discontinuity Design]({{ "/Model_Estimation/Research_Design/regression_discontinuity_design.html" | relative_url }}) and [Regression Kink Design]({{ "/Model_Estimation/Research_Design/regression_kink_design.html" | relative_url }})
+- The page on [Regression Discontinuity Design](/Model_Estimation/Research_Design/regression_discontinuity_design.md) and [Regression Kink Design](/Model_Estimation/Research_Design/regression_kink_design.html)
 
 # Implementations
 

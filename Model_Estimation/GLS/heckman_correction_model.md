@@ -7,9 +7,7 @@ mathjax: true
 nav_order: 1
 ---
 
-# Heckman Correction Model
-
-The Heckman correction for sample selection is a method designed to be used in cases where the model can only be run on a subsample of the data that is not randomly selected. For example, a regression using $$Wage$$ to predict $$Hours Worked$$ cannot include people who don't work, since we don't observe their wage. The Heckman model views this sample selection process as a form of omitted variable bias. So, it (1) explicitly models the process of selecting into the sample, (2) transforms the predicted probability of being in the sample, and (3) adds a correction term to the model.
+The Heckman correction for sample selection is a method designed to be used in cases where the model can only be run on a subsample of the data that is not randomly selected. For example, a regression using $Wage$ to predict $Hours Worked$ cannot include people who don't work, since we don't observe their wage. The Heckman model views this sample selection process as a form of omitted variable bias. So, it (1) explicitly models the process of selecting into the sample, (2) transforms the predicted probability of being in the sample, and (3) adds a correction term to the model.
 
 For more information, see [Wikipedia: Heckman correction](https://en.wikipedia.org/wiki/Heckman_correction).
 
@@ -20,8 +18,8 @@ For more information, see [Wikipedia: Heckman correction](https://en.wikipedia.o
 ## Also Consider
 
 - There are many ways to estimate a Heckman model. Maximum likelihood approaches generally have better statistical properties, but two-stage models are computationally simpler. Often you can look in the options of your Heckman estimator command to select an estimation method.
-- If your goal is to estimate the effect of a binary treatment by modeling selection into treatment, consider a [Treatment Effect Model]({{ "/Model_Estimation/GLS/treatment_effect_model.html" | relative_url }}), or an [Endogenous Switching Model]({{ "/Model_Estimation/GLS/endogenous_switching_model.html" | relative_url }}) which also allows predictors to work differently in different settings.
-- Standard Heckman models rely heavily on assumptions about the normality of error terms. You may want to consider [Nonparametric Sample Selection Models]({{ "/Model_Estimation/GLS/nonparametric_sample_selecion_model.html" | relative_url }}).
+- If your goal is to estimate the effect of a binary treatment by modeling selection into treatment, consider a [Treatment Effect Model](/Model_Estimation/GLS/treatment_effect_model.html), or an [Endogenous Switching Model](/Model_Estimation/GLS/endogenous_switching_model.html) which also allows predictors to work differently in different settings.
+- Standard Heckman models rely heavily on assumptions about the normality of error terms. You may want to consider [Nonparametric Sample Selection Models](/Model_Estimation/GLS/nonparametric_sample_selecion_model.html).
 
 # Implementations
 

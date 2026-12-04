@@ -7,4 +7,3 @@ mathjax: false
 nav_order: 100
 ---
 
-# Nonstandard errors

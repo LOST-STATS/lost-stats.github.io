@@ -7,8 +7,6 @@ nav_order: 1
 mathjax: true
 ---
 
-# ANOVA
-
 ANOVA, meaning *Analysis of Variance*, is a statistical test that tells us about the differences between the means of two or more independent groups. ANOVA tests are most often used when looking at interaction effects between categorical independent variables and continuous dependent variables.
 
 
@@ -18,7 +16,7 @@ The null and alternative hypothesis of an ANOVA test are:
 
    $$H_1:  \exists i, j : \mu_i \neq \mu_j$$
 
-The null hypothesis ($$H_0$$) states that the means of the different levels are all equal, while the alternative hypothesis ($$H_1$$) states that at least one mean is different than that of the other variables.
+The null hypothesis ($H_0$) states that the means of the different levels are all equal, while the alternative hypothesis ($H_1$) states that at least one mean is different than that of the other variables.
 
 ### Common Variations of ANOVA
 

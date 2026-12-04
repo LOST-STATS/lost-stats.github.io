@@ -6,8 +6,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Spatial Lag Model
-
 Data that is to some extent geographical in nature often displays *spatial autocorrelation*. Outcome variables and explanatory variables both tend to be clustered geographically, which can drive spurious correlations, or upward-biased treatment effect estimates [(Ploton et al. 2020)](https://www.nature.com/articles/s41467-020-18321-y).
 
 One way to account for this spatial dependence is to model the autocorrelation directly, as would be done with autocorrated time-series data. One such model is the spatial lag model, in which a dependent variable is predicted using the value of the dependent variable of an observation's "neighbors."
@@ -26,8 +24,8 @@ This process requires estimation of which observations constitute neighbors, and
 
 ## Also Consider
 
-- There are other ways of modeling spatial dependence, such as the [Spatial Moving-Average Model]({{ "/Geo-Spatial/spatial_moving_average_model.html" | relative_url }})
-- A common test to determine whether there is spatial dependence that needs to be modeled is the [Moran Test]({{ "/Geo-Spatial/moran_test.html" | relative_url }})
+- There are other ways of modeling spatial dependence, such as the [Spatial Moving-Average Model](/Geo-Spatial/spatial_moving_average_model.html)
+- A common test to determine whether there is spatial dependence that needs to be modeled is the [Moran Test](/Geo-Spatial/moran_test.html)
 
 # Implementations
 

@@ -1,5 +1,6 @@
-# Multiple Imputation
-
+---
+title: "Multiple Imputation"
+---
 Many data sets have missing values, where some observations are incomplete for certain variables. Surveys, administrative records, and labor datasets frequently contain observations where variables like education or income are not recorded. See the table below for one example.
 
 | id | wage | educ | exper | female |

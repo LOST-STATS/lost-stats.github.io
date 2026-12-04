@@ -5,27 +5,24 @@ has_children: false
 nav_order: 1
 ---
 
-
-# Import a Foreign Data File
-
 Commonly, data will be distributed in a format that is not native to the software that you are using, such as Excel. How can you import it?
 
-This page is specifically about importing data files from formats specific to particular foreign software. For importing standard shared formats, see [Import a Delimited Data File (CSV, TSV)]({{ "/Other/import_a_delimited_data_file.html" | relative_url }}) or [Import a Fixed-Width Data File]({{ "/Other/import_a_fixed_width_data_file.html" | relative_url }}).
+This page is specifically about importing data files from formats specific to particular foreign software. For importing standard shared formats, see [Import a Delimited Data File (CSV, TSV)](/Other/import_a_delimited_data_file.html) or [Import a Fixed-Width Data File](/Other/import_a_fixed_width_data_file.html).
 
 ## Keep in Mind
 
 - Check your data after it's imported to make sure it worked properly. Sometimes special characters will have trouble converting, or variable name formats are inconsistent, and so on. It never hurts to check!
-- Before doing this you will probably find it useful to [Set a Working Directory]({{ "/Other/set_a_working_directory.html" | relative_url }})
+- Before doing this you will probably find it useful to [Set a Working Directory](/Other/set_a_working_directory.md)
 
 ## Also Consider
 
-- [Import a Delimited Data File (CSV, TSV)]({{ "/Other/import_a_delimited_data_file.html" | relative_url }})
-- [Import a Fixed-Width Data File]({{ "/Other/import_a_fixed_width_data_file.html" | relative_url }})
-- [Export Data to a Foreign Format]({{ "/Other/export_data_to_a_foreign_format.html" | relative_url }})
+- [Import a Delimited Data File (CSV, TSV)](/Other/import_a_delimited_data_file.html)
+- [Import a Fixed-Width Data File](/Other/import_a_fixed_width_data_file.html)
+- [Export Data to a Foreign Format](/Other/export_data_to_a_foreign_format.html)
 
 # Implementations
 
-Because there are so many potential foreign formats, these implementations will be more about listing the appropriate commands with example syntax than providing full working examples. Make sure that you fill in the proper filename. The filename should include a filepath, or you should [Set a Working Directory]({{ "/Other/set_a_working_directory.html" | relative_url }}).
+Because there are so many potential foreign formats, these implementations will be more about listing the appropriate commands with example syntax than providing full working examples. Make sure that you fill in the proper filename. The filename should include a filepath, or you should [Set a Working Directory](/Other/set_a_working_directory.md).
 
 ## Julia
 

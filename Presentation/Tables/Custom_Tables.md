@@ -1,5 +1,6 @@
 ---
 title: Building Custom Tables
+html-table-processing: none
 parent: Tables
 grand_parent: Presentation ## Optional for indexing
 has_children: false
@@ -7,10 +8,7 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Building Custom Tables
-
-
-Sometimes you need to create a table that doesn't fit neatly into any of the other categories of table shown the [Tables]({{ "/Presentation/Tables/Tables.html" | relative_url }}) page.
+Sometimes you need to create a table that doesn't fit neatly into any of the other categories of table shown the [Tables](/Presentation/Tables/Tables.md) page.
 
 
 ## Keep in Mind
@@ -19,7 +17,7 @@ Sometimes you need to create a table that doesn't fit neatly into any of the oth
 
 ## Also Consider
 
-- Check the [Tables]({{ "/Presentation/Tables/Tables.html" | relative_url }}) page to see if any of those approaches will work for your application.
+- Check the [Tables](/Presentation/Tables/Tables.md) page to see if any of those approaches will work for your application.
 
 
 # Implementations
@@ -76,6 +74,7 @@ Ex_table = Ex_table %>%
 This produces:
 
 
+```{=html}
 <table class="gt_table">
   <thead class="gt_header">
     <tr>
@@ -149,6 +148,7 @@ This produces:
   </tfoot>
   
 </table>
+```
 
 
 Citation for gt:  

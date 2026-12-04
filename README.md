@@ -6,19 +6,21 @@ LOST is a publicly-editable website with the goal of making it easy to execute s
 
 ## Building locally
 
-If you are interested in local development, we use ruby 2.6.4. From there, you can run
+The site is built with [Quarto](https://quarto.org/docs/get-started/) (version 1.7 or later). Pages are plain Markdown (`.md`) files; Quarto renders them without executing any code. Once Quarto is installed, run
 
 ```bash
-bundle install
-bundle exec jekyll serve
+quarto preview
 ```
 
-If you'd like to check for broken links, you can run
+to serve the site locally with live reload, or `quarto render` to build it into `_site/`. Quarto warns about any link to a page that doesn't exist while it renders.
 
-```bash
-bundle exec jekyll build
-bundle exec htmlproofer --assume-extension --allow-hash-href ./_site
-```
+How the build fits together:
+
+- `_quarto.yml` configures the site.
+- `_scripts/build_nav.py` runs before each render. It reads the `title`, `nav_title`, `parent`, `grand_parent`, and `nav_order` front matter of every page and generates the sidebar (`_sidebar.yml`) and the list of child pages for each parent page (`_children.json`). Both files are generated, so don't edit or commit them.
+- `_filters/children.lua` adds the "Table of contents" list of child pages to each parent page.
+- `_filters/code_languages.lua` strips test options like `?example=name` from code block languages so they still get syntax highlighting.
+- `_syntax/stata.xml` provides Stata syntax highlighting.
 
 ## Testing code samples
 

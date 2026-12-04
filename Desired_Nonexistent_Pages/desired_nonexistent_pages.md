@@ -4,8 +4,6 @@ has_children: false
 nav_order: 11
 ---
 
-# Desired Nonexistent Pages
-
 This is a manually-maintained list of pages that have been linked from elsewhere, or that it would be nice to have, but do not exist yet. Feel free to edit with your own wishes! Also look **below** for a list of pages that exist but only have one language, and so could use some expanding.
 
 **A page does not have to be listed here for you to add it!** These are just the things that we *thought of*. There's certainly plenty more in the world of statistical techniques to be added.
@@ -105,16 +103,16 @@ This is a list of pages that exist but only have an example in one language, and
 
 ## Currently R Only
 
-* Geospatial: [Merging Shape Files]({{ "/Geo-Spatial/merging_shape_files.html" | relative_url }})
-* Model Estimation: [ANOVA]({{ "/Model_Estimation/OLS/ANOVA.html" | relative_url }})
-* Model Estimation: [Tobit Regression]({{ "/Model_Estimation/GLS/tobit.html" | relative_url }})
-* Model Estimation: [Stepwise Regression]({{ "/Model_Estimation/OLS/stepwise_regression.html" | relative_url }})
-* Model Estimation: [Propensity Score Matching]({{ "Model_Estimation/Matching/propensity_score_matching.html" | relative_url }})
-* Presentation: [Styling Line Graphs]({{ "/Presentation/Figures/styling_line_graphs.html" | relative_url }})
-* Presentation: [Graph Themes]({{ "/Presentation/Figures/graph_themes.html" | relative_url }})
-* Presentation: [Animated Graphs]({{ "/Presentation/Figures/Animated_graphs.html" | relative_url }})
-* Presentation: [Sankey Diagrams]({{ "/Presentation/Figures/sankey_diagrams.html" | relative_url }})
-* Time Series: [Granger Causality]({{ "/Time_Series/Granger_Causality.html" | relative_url }})
-* Time Series: [Linear Gaussian State Space Models]({{ "/Time_Series/State_Space_Models.html" | relative_url }})
+* Geospatial: [Merging Shape Files](/Geo-Spatial/merging_shape_files.md)
+* Model Estimation: [ANOVA](/Model_Estimation/OLS/ANOVA.md)
+* Model Estimation: [Tobit Regression](/Model_Estimation/GLS/tobit.md)
+* Model Estimation: [Stepwise Regression](/Model_Estimation/OLS/stepwise_regression.md)
+* Model Estimation: [Propensity Score Matching](/Model_Estimation/Matching/propensity_score_matching.md)
+* Presentation: [Styling Line Graphs](/Presentation/Figures/styling_line_graphs.md)
+* Presentation: [Graph Themes](/Presentation/Figures/graph_themes.md)
+* Presentation: [Animated Graphs](/Presentation/Figures/Animated_graphs.md)
+* Presentation: [Sankey Diagrams](/Presentation/Figures/sankey_diagrams.md)
+* Time Series: [Granger Causality](/Time_Series/Granger_Causality.md)
+* Time Series: [Linear Gaussian State Space Models](/Time_Series/State_Space_Models.md)
 
 ## Currently Stata Only

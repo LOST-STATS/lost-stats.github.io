@@ -16,9 +16,9 @@ allowfullscreen></iframe>
 1. [Get a GitHub account](https://github.com/join). You do not need to know Git to contribute to LOST, but you do need a GitHub account.
 2. Read the [Guide to GitHub Markdown](https://guides.github.com/features/mastering-markdown/) which will show the syntax that is used on LOST pages.
 3. Read the below LOST Writing Guide, which shows what a good LOST page looks like from top to bottom. Even if you are just adding another language to an existing page, be sure to read the Implementations section at the bottom.
-4. Explore LOST using the navigation bar on the left, find a page that needs to be expanded, and add more content. Or find one that doesn't exist but should (perhaps on the [Desired Nonexistent Pages list]({{ "/Desired_Nonexistent_Pages/desired_nonexistent_pages.html" | relative_url }}), and write it yourself! Go to the [GitHub Repository](https://github.com/LOST-STATS/LOST-STATS.github.io) for LOST to find the appropriate file to edit or folder to create your new file in.
+4. Explore LOST using the navigation bar on the left, find a page that needs to be expanded, and add more content. Or find one that doesn't exist but should (perhaps on the [Desired Nonexistent Pages list](/Desired_Nonexistent_Pages/desired_nonexistent_pages.md), and write it yourself! Go to the [GitHub Repository](https://github.com/LOST-STATS/LOST-STATS.github.io) for LOST to find the appropriate file to edit or folder to create your new file in.
 5. If you are a "Contributor" to the project, you can make your edits and changes directly to the repository. If not, you will need to issue a [pull request](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) to get your work on LOST. We will add you as a contributor after your first accepted pull request. If you don't know Git or how to do a pull request, please post in [Issues](https://github.com/LOST-STATS/LOST-STATS.github.io/issues) asking to be added as a contributor so you can edit LOST directly.
-6. If you've made a new page, make sure it's saved as a `.md` file, put it in the appropriate folder, and add Navigation Information at the top (see below). If you've written a Desired Nonexistent Page, be sure to remove it from the [list]({{ "/Desired_Nonexistent_Pages/desired_nonexistent_pages.html" | relative_url }}). Or, if your page links to some new nonexistent pages, add those to the list! Also, try to see if other pages have attempted to link to the page you're working on, and update their links so they go to the right place.
+6. If you've made a new page, make sure it's saved as a `.md` file, put it in the appropriate folder, and add Navigation Information at the top (see below). If you've written a Desired Nonexistent Page, be sure to remove it from the [list](/Desired_Nonexistent_Pages/desired_nonexistent_pages.md). Or, if your page links to some new nonexistent pages, add those to the list! Also, try to see if other pages have attempted to link to the page you're working on, and update their links so they go to the right place.
 
 # LOST WRITING GUIDE
 
@@ -58,27 +58,21 @@ Syntax highlighted code block
 ![Image](src)
 ```
 
-Note that links in LOST are *relative links* - when linking to another LOST page, don't use the full URL. Instead of regular-markdown
+Note that links in LOST are *relative links* - when linking to another LOST page, don't use the full URL. Instead, link to the page's Markdown file, starting from the root of the repository with a `/`:
 
 ```markdown
-[Page](url)
+[Page](/Category/page.md)
 ```
 
-instead do, for example:
-
-```markdown
-{{ "/Category/page.html" | relative_url }}
-```
+The website build turns these into links to the right web pages, and warns about any link that points to a page that doesn't exist.
 
 For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
 
 ## Math
 
-Math is rendered with MathJax, which provides support for $$\LaTeX$$ math formatting. To use on a specific page, make sure that the [YAML](#navigation-information) at the top on the underlying Markdown (i.e. .md) file includes a line saying `mathjax: true`. This should already be the default on most existing pages, but it is worth emphasising. For example, here is a screenshot of the "Contributing.md" file that you are reading right now.
+Math is rendered with MathJax, which provides support for $\LaTeX$ math formatting on every page.
 
-![MathJax example](mathjax_yaml.png)
-
-After that, equations and other math sections can be delimited with two dollar symbol _pairs_. For example, `$$x = \frac{1}{2}$$` is rendered inline as $$x = \frac{1}{2}$$. Similarly, we can render math in display mode (i.e. as a distinct block) by wrapping the dollar symbol pairs on separate lines. For example,
+Inline math is delimited with single dollar signs. For example, `$x = \frac{1}{2}$` is rendered inline as $x = \frac{1}{2}$. (There must be no space just inside the dollar signs, and if you need a literal dollar sign, write `\$`.) To render math in display mode (i.e. as a distinct block), use two dollar signs instead, on their own lines. For example,
 
 ```
 $$
@@ -92,7 +86,7 @@ $$
 y =  \beta_0 + \beta_1 x + \beta_2 x^2 + \epsilon
 $$
 
-While we don't include such examples here, note that standard $$\LaTeX$$ math environments such as `\begin{equation} ... \end{equation}` (for numbered equations) and `\begin{align} ... \end{align}` (for aligned equation systems) are all supported. Just remember to wrap them between a pair of dollar symbols. More information about MathJax can be found [here](https://math.meta.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference).
+While we don't include such examples here, note that standard $\LaTeX$ math environments such as `\begin{equation} ... \end{equation}` (for numbered equations) and `\begin{align} ... \end{align}` (for aligned equation systems) are all supported. Just remember to wrap them between a pair of double dollar signs. More information about MathJax can be found [here](https://math.meta.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference).
 
 # STRUCTURE OF A LOST PAGE
 
@@ -108,11 +102,10 @@ title: Observation level
 parent: Data Manipulation
 has_children: false
 nav_order: 1
-mathjax: true
 ---
 ```
 
-You don't need to worry too much about YAML syntax (here's the [Wikipedia entry](https://en.wikipedia.org/wiki/YAML) for those interested). The important thing is that the YAML provides a set of very basic instructions for the website navigation and page structure. Make sure to fill in the `title` with a relevant and brief title. Also be sure to put the appropriate name for the `parent` &mdash; this will ensure that your page shows up in the appropriate spot in the navigation structure. Options for `parent` include:
+You don't need to worry too much about YAML syntax (here's the [Wikipedia entry](https://en.wikipedia.org/wiki/YAML) for those interested). The important thing is that the YAML provides a set of very basic instructions for the website navigation and page structure. Make sure to fill in the `title` with a relevant and brief title. The title is displayed at the top of the page, so don't repeat it as a `#` heading. If you'd like a longer title on the page than in the navigation bar, add a `nav_title` with the short version, e.g. `title: Autoregressive (AR) Models` and `nav_title: AR Models`. Also be sure to put the appropriate name for the `parent` &mdash; this will ensure that your page shows up in the appropriate spot in the navigation structure. Options for `parent` include:
 
 * Data Manipulation
 * Geo-Spatial
@@ -147,9 +140,9 @@ For example, pages about estimation techniques might list standard robustness te
 
 Or, they might list an alternative technique that might be used if a certain assumption fails ("This technique requires continuous variables. So if your data is discrete, use this other method.").
 
-To link to other LOST pages (even if they don't exist yet &mdash; don't forget to add these to [Desired Nonexistent Pages]({{ "/Desired_Nonexistent_Pages/desired_nonexistent_pages.html" | relative_url }})!), we ask that you spell the `url` in a way our markdown renderer understands. Specifically, please write the `url` as `{% raw %}{{ "/Category_name/page.html" | relative_url }}{% endraw %}`.
+To link to other LOST pages (even if they don't exist yet &mdash; don't forget to add these to [Desired Nonexistent Pages](/Desired_Nonexistent_Pages/desired_nonexistent_pages.md)!), link to the page's Markdown file starting from the root of the repository, i.e., `/Category_name/page.md`.
 
-For example, if you'd like to link to this page, please write `{% raw %}[Guide to Contributing]({{ "/Contributing/Contributing.html" | relative_url}}){% endraw %}` which will then be rendered as [Guide to Contributing]({{ "/Contributing/Contributing.html" | relative_url}}).
+For example, if you'd like to link to this page, please write `[Guide to Contributing](/Contributing/Contributing.md)` which will then be rendered as [Guide to Contributing](/Contributing/Contributing.md).
 
 ## Implementations
 
@@ -178,7 +171,7 @@ Please be sure to add alt text to images for sight-impaired users. Image filenam
 # FREQUENTLY ASKED QUESTIONS
 
 - **What techniques are important enough to be their own page?** This is a little subjective, but if you're writing about X, which is a minor option/variant of Y, then you can just include it on the Y page. If X is a *different technique* or a variant of Y that is used in different circumstances or produces meaningfully different output, then give X its own page.
-- **How should I title my page?** Pick a single, concise description of the technique you're talking about. If there are multiple ways to refer to the technique you're doing, pick one. You will also need to select a file name, which should be in lower_case_with_underscores.md and you might want to make a bit shorter. So Ordinary Least Squares (Linear Regression) might be the title and H1 heading, and ordinary_least_squares.md might be the file name.
+- **How should I title my page?** Pick a single, concise description of the technique you're talking about. If there are multiple ways to refer to the technique you're doing, pick one. You will also need to select a file name, which should be in lower_case_with_underscores.md and you might want to make a bit shorter. So Ordinary Least Squares (Linear Regression) might be the title, and ordinary_least_squares.md might be the file name.
 - **What languages can I include in Implementations?** Any language is valid as long as it's something people actually do statistical analysis in. Don't include something just because you *can* (I mean, you can technically do OLS in assembly but is that useful for anyone?), but because you think someone will find it useful.
 - **Should I include the output of my code?** For data visualization, yes! Just keep the images relatively small so they don't crowd the page. See the Implementations section above for how to add images. If your output is not visual, there's probably no need to include output unless you think that it is especially important for some technique.
 - **How can I discuss what I'm doing with other contributors?** Head to the [Issues](https://github.com/LOST-STATS/LOST-STATS.github.io/issues) page and find (or post) a thread with the title of the page you're talking about.

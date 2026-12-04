@@ -7,9 +7,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Tobit Regression
-
-
 If you have ever encountered data that is censored in some way, then the Tobit method is worth a detailed look. Perhaps the measurement tools only detect at a minimum threashold or up until some maximum threshold, or there's a physical limitation or natural constraint that cuts off the range of outcomes. If the dependent variable has a limited range in any way, then an OLS regression will capture the relationship between variables with a cluster of zeros or maximums distorting the relationship. James Tobin's big idea was essentially to modify the likelihood function to represent the unequal sampling probability of observations depending if a latent dependent variable is smaller than or larger than that range. The Tobit model is also called a **Censored Regression Model** for this reason, as it allows flexility to account of either left or right side censorship. There is flexibility in the mathematics depending on how the censoring occurs. To learn more to match the mathematics/functional form to your practical application, wikipedia has a great page [here](https://en.wikipedia.org/wiki/Tobit_model) along with links to outside practical applications. 
 
 **Para Español,** dale click en el siguiente enlance [aqui](https://sct.uab.cat/estadistica/sites/sct.uab.cat.estadistica/files/presentaciontobias.pdf). Estas notas tienen las lecciones importantes de esta pagina en Ingles. 

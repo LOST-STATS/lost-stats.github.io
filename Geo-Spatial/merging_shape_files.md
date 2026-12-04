@@ -6,9 +6,7 @@ parent: Geo-Spatial
 has_children: no
 ---
 
-# Merging Shape Files
-
-When we work with spatial anaylsis, it is quite often we need to deal with data in different format and at different scales. For example, I have nc data with global pm2.5 estimation with $$0.01\times 0.01$$ resolution. But I want to see the pm2.5 estimation in municipal level. I need to integrate my nc file into my municipality shp file so that I can group by the data into municipal level and calculate the mean. Then, I can make a map of it.
+When we work with spatial anaylsis, it is quite often we need to deal with data in different format and at different scales. For example, I have nc data with global pm2.5 estimation with $0.01\times 0.01$ resolution. But I want to see the pm2.5 estimation in municipal level. I need to integrate my nc file into my municipality shp file so that I can group by the data into municipal level and calculate the mean. Then, I can make a map of it.
 
 In this page, I will use Brazil's pm2.5 estimation and its shp file in municipal level.
 

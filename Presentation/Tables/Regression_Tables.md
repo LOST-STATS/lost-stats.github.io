@@ -1,13 +1,12 @@
 ---
 title: Regression Tables
+html-table-processing: none
 parent: Tables
 grand_parent: Presentation ## Optional for indexing
 has_children: false
 nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
-
-# Regression Tables
 
 Statistical packages often report regression results in a way that is not how you would want to display them in a paper or on a website. Additionally, they rarely provide an option to display multiple regression results in the same table. 
 
@@ -98,12 +97,14 @@ stargazer_tab
 ```
 
 
+```{=html}
 <table style="text-align:center"><tr><td colspan="3" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left"></td><td colspan="2"><em>Dependent variable:mpg</em></td></tr><tr><td style="text-align:left"></td><tr><td style="text-align:left"></td><td>(1)</td><td>(2)</td></tr><tr><td colspan="3" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left">Intercept</td><td>37.885<sup>***</sup></td><td>36.908<sup>***</sup></td></tr><tr><td style="text-align:left"></td><td>(2.074)</td><td>(2.191)</td></tr><tr><td style="text-align:left">cyl</td><td>-2.876<sup>***</sup></td><td>-2.265<sup>***</sup></td></tr><tr><td style="text-align:left"></td><td>(0.322)</td><td>(0.576)</td></tr><tr><td style="text-align:left">hp</td><td></td><td>-0.019<sup></sup></td></tr><tr><td style="text-align:left"></td><td></td><td>(0.015)</td></tr><td colspan="3" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align: left">Observations</td><td>32</td><td>32</td></tr><tr><td style="text-align: left">R<sup>2</sup></td><td>0.726</td><td>0.741</td></tr><tr><td style="text-align: left">Adjusted R<sup>2</sup></td><td>0.717</td><td>0.723</td></tr><tr><td style="text-align: left">Residual Std. Error</td><td>3.206 (df=30)</td><td>3.173 (df=29)</td></tr><tr><td style="text-align: left">F Statistic</td><td>79.561<sup>***</sup> (df=1; 30)</td><td>41.422<sup>***</sup> (df=2; 29)</td></tr><tr><td colspan="3" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align: left">Note:</td>
  <td colspan="2" style="text-align: right">
   <sup>*</sup>p&lt;0.1;
   <sup>**</sup>p&lt;0.05;
   <sup>***</sup>p&lt;0.01
  </td></tr></table>
+```
 
 
 
@@ -124,12 +125,14 @@ stargazer_tab.rename_covariates({'cyl': 'Cylinders', 'hp': 'Horsepower'})
 stargazer_tab
 ```
 
+```{=html}
 <table style="text-align:center"><tr><td colspan="3" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left"></td><td colspan="2"><em>Dependent variable:mpg</em></td></tr><tr><td style="text-align:left"></td><tr><td style="text-align:left"></td><td>(1)</td><td>(2)</td></tr><tr><td colspan="3" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left">Intercept</td><td>37.885<sup>***</sup></td><td>36.908<sup>***</sup></td></tr><tr><td style="text-align:left"></td><td>(2.074)</td><td>(2.191)</td></tr><tr><td style="text-align:left">Cylinders</td><td>-2.876<sup>***</sup></td><td>-2.265<sup>***</sup></td></tr><tr><td style="text-align:left"></td><td>(0.322)</td><td>(0.576)</td></tr><tr><td style="text-align:left">Horsepower</td><td></td><td>-0.019<sup></sup></td></tr><tr><td style="text-align:left"></td><td></td><td>(0.015)</td></tr><td colspan="3" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align: left">Observations</td><td>32</td><td>32</td></tr><tr><td style="text-align: left">R<sup>2</sup></td><td>0.726</td><td>0.741</td></tr><tr><td style="text-align: left">Adjusted R<sup>2</sup></td><td>0.717</td><td>0.723</td></tr><tr><td style="text-align: left">Residual Std. Error</td><td>3.206 (df=30)</td><td>3.173 (df=29)</td></tr><tr><td style="text-align: left">F Statistic</td><td>79.561<sup>***</sup> (df=1; 30)</td><td>41.422<sup>***</sup> (df=2; 29)</td></tr><tr><td colspan="3" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align: left">Note:</td>
  <td colspan="2" style="text-align: right">
   <sup>*</sup>p&lt;0.1;
   <sup>**</sup>p&lt;0.05;
   <sup>***</sup>p&lt;0.01
  </td></tr></table>
+```
 
 ## R
 
@@ -159,6 +162,7 @@ stargazer(lm1, lm2, type = 'html', out = 'my_reg_table.html',
 
 This produces:
 
+```{=html}
 <table class="huxtable" style="border-collapse: collapse; margin-bottom: 2em; margin-top: 2em; width: 50%; margin-left: auto; margin-right: auto;  ">
 <col><col><col><tr>
 <td style="vertical-align: top; text-align: center; white-space: nowrap; border-style: solid solid solid solid; border-width: 0.8pt 0pt 0pt 0pt; padding: 4pt 4pt 4pt 4pt;"></td>
@@ -209,6 +213,7 @@ This produces:
 <td colspan="3" style="vertical-align: top; text-align: left; white-space: normal; padding: 4pt 4pt 4pt 4pt;"> *** p &lt; 0.001;  ** p &lt; 0.01;  * p &lt; 0.05.</td>
 </tr>
 </table>
+```
 
 Now we will do the same thing with `huxtable`, using mostly defaults.
 
@@ -237,6 +242,7 @@ huxreg(lm1, lm2,
 ```
 Which produces (note the different asterisks behavior, which can be changed with `huxreg`'s `stars` option):
 
+```{=html}
 <table style="text-align:center"><tr><td colspan="3" style="border-bottom: 1px solid black"></td></tr>
 <tr><td style="text-align:left"></td><td colspan="2"><em>Dependent variable:</em></td></tr>
 <tr><td></td><td colspan="2" style="border-bottom: 1px solid black"></td></tr>
@@ -258,6 +264,7 @@ Which produces (note the different asterisks behavior, which can be changed with
 <tr><td style="text-align:left">F Statistic</td><td>79.561<sup>***</sup> (df = 1; 30)</td><td>41.422<sup>***</sup> (df = 2; 29)</td></tr>
 <tr><td colspan="3" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left"><em>Note:</em></td><td colspan="2" style="text-align:right"><sup>*</sup>p<0.1; <sup>**</sup>p<0.05; <sup>***</sup>p<0.01</td></tr>
 </table>
+```
 
 
 ## Stata
@@ -294,6 +301,7 @@ esttab weightonly weightandforeign using my_reg_output.html, label replace style
 
 Which produces:
 
+```{=html}
 <table border="0" width="*">
 <tr><td colspan="3"><hr></td></tr>
 <tr><td>                    </td><td>         (1)              </td><td>         (2)              </td></tr>
@@ -312,4 +320,5 @@ Which produces:
 <tr><td colspan="3"><hr></td></tr>
 <tr><td colspan="3">Standard errors in parentheses<br /><sup>*</sup> <i>p</i> < 0.05, <sup>**</sup> <i>p</i> < 0.01, <sup>***</sup> <i>p</i> < 0.001</td></tr>
 </table>
+```
 

@@ -6,8 +6,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Rowwise Calculations
-
 When working with a table of data, it's not uncommon to want to perform a calculations across many columns. For example, taking the mean of a bunch of columns for each row.
 
 This is generally not difficult to do by hand if the number of variables being handled is small. For example, in most software packages, you could take the mean of columns `A` and `B` for each row by just asking for `(A+B)/2`.

@@ -5,10 +5,7 @@ grand_parent: Presentation
 has_children: no
 nav_order: 1
 mathjax: no
-has_children: no
 ---
-
-# Animated graphs
 
 This page provides a brief explanation on how to make animated graphs. Animated graphs help present information that changes over a time period (such as years) or space (such as by state). They are one straightforward way of presenting three-dimensional data in a two-dimensional space.
 
@@ -23,7 +20,7 @@ This page provides a brief explanation on how to make animated graphs. Animated 
 ## Also Consider
 
 - You may need to do some data manipulation to create the right animated graph.
-- Check the presentation [Figures]({{ "/Presentation/Figures/Figures.html" | relative_url }}), there are many charts we can animate. 
+- Check the presentation [Figures](/Presentation/Figures/Figures.md), there are many charts we can animate. 
 
 
 # Implementations
@@ -36,7 +33,7 @@ There are many great packages to do animated graphs such as **gganimate** and **
 
 Here we use **gganimate** and **ggplot2** to do animated bar graphs, and **gifski** to save the results.
 
-**gganimate** has the benefit of being able to animate any graph made in **ggplot2**. This means that all the other graphs in the [Figures]({{ "/Presentation/Figures/Figures.html" | relative_url }}) section, which use **ggplot2** for the R implementations, can be animated using **gganimate**.
+**gganimate** has the benefit of being able to animate any graph made in **ggplot2**. This means that all the other graphs in the [Figures](/Presentation/Figures/Figures.md) section, which use **ggplot2** for the R implementations, can be animated using **gganimate**.
 
 ```r
 # Load in necessary packages

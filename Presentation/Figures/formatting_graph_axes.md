@@ -7,8 +7,6 @@ nav_order: 1
 mathjax: true 
 ---
 
-# Formatting Graph Axes
-
 Graph axes have the power to manipulate the story of the data, and that is why formatting graph axis is an important skill in big data. When plotting relationship among variables of interest, one of the useful ways to create visual impact and clarity is by way of formatting the x and y axis. 
 
 Different axis features that can be manipulated include:

@@ -6,8 +6,6 @@ nav_order: 1
 mathjax: true ## Switch to false if this page has no equations or other math rendering.
 ---
 
-# Decision Trees
-
 Decision trees are among the most common and useful machine learning methodologies. While they are a relatively simple method, they are incredibly easy to understand and implement for both classification and regression problems.
 
 A decision tree "grows" by creating a cutoff point (often called a split) at a single point in the data that maximizes accuracy. The tree's prediction is then based on the mean of the region that results from the input data.
@@ -36,7 +34,7 @@ The goal here is to create regions with as of classifications as possible, as su
 
 
 ## Also Consider
-* Decision trees are the basis for all tree-based methodologies. More robust methods, such as [Random Forests]({{ "/Machine_Learning/random_forest.html" | relative_url }}), are a collection of decision trees that aggregate their decisions into a single prediction. These forests are often more useful for predictive modeling.
+* Decision trees are the basis for all tree-based methodologies. More robust methods, such as [Random Forests](/Machine_Learning/random_forest.md), are a collection of decision trees that aggregate their decisions into a single prediction. These forests are often more useful for predictive modeling.
 
 # Implementations
 

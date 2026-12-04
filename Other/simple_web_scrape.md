@@ -108,6 +108,8 @@ df.head()
 ```
 
 <div>
+
+```{=html}
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -180,6 +182,8 @@ df.head()
     </tr>
   </tbody>
 </table>
+```
+
 </div>
 
 This delivers the table neatly loaded into a **pandas** dataframe ready for further use.
