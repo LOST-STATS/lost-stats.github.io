@@ -152,6 +152,7 @@ def main() -> None:
             "sidebar": {
                 "style": "docked",
                 "search": True,
+                "collapse-level": 1,
                 "contents": [sidebar_entry(p) for p in home + rest],
             }
         }
