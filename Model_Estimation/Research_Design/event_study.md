@@ -48,6 +48,7 @@ Mechanically, an event study is a graphical illustration of the point estimates 
 
 - [2x2 Difference-in-Differences]({{ "/Model_Estimation/Research_Design/two_by_two_difference_in_difference.html" | relative_url }})
 - A great resource for learning more about DID and event study theory is at [Causal Inference: The Mixtape](https://mixtape.scunning.com/difference-in-differences.html#providing-evidence-for-parallel-trends-through-event-studies-and-parallel-leads).
+- [Credible Answers to Hard Questions](https://credible-answers.github.io/did_book/chapters/ch06.html) discusses event-study difference-in-differences and the various estimators that can be used, as well as practical guidance on usage.
 
 # Implementations
 
