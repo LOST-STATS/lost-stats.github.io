@@ -9,7 +9,7 @@ mathjax: true ## Switch to false if this page has no equations or other math ren
 
 # Introduction
 
-A scatterplot is a useful and straightforward way to visualize the relationship between two variables,eventually revealing a correlation. It is often used to make initial diagnoses before any other statistical analyses are conducted.This tutorial will not only teach you how to make scatterplots, but also explore the ways to help you design your own styling scatterplots.
+A scatterplot is a useful and straightforward way to visualize the relationship between two variables, eventually revealing a correlation. It is often used to make initial diagnoses before any other statistical analyses are conducted. This tutorial will not only teach you how to make scatterplots, but also explore the ways to help you design your own styling scatterplots.
 
 
 ## Keep in Mind
@@ -30,6 +30,147 @@ Specifically in R:
 
 
 # Implementations
+
+## Julia
+
+We'll continue using the **Gadfly** package to plot and style our graphs in a declarative way. For consistency with the R examples, we'll also use the Iris dataset from the **RDatasets** package. The following snippet shows how to set everything up.
+
+```julia
+# Uncomment the next line to install all the necessary packages
+# import Pkg; Pkg.add(["CSV", "DataFrames", "Gadfly", "RDatasets"])
+
+using RDatasets, Gadfly, DataFrames, CSV
+
+iris = dataset("datasets", "iris")
+```
+
+### Step 1: Basic Scatterplot
+
+Let's start with the basic scatterplot. Say we want to check the relationship between Sepal width and Sepal length of the iris species. There are a few steps to construct the scatterplot:
+
+* Step1: specify the dataset that we want to visualize (`iris`)
+* Step2: tell which variable to show on x (`SepalLength`) and y (`SepalWidth`) axis
+* Step3: add a `Geom.point` in order to show the points
+
+
+```julia
+plot(iris, x = :SepalLength, y = :SepalWidth, Geom.point)
+```
+![Julia Basic Scatterplot](Images/Styling_Scatterplots/Julia_basic_plot.svg)
+
+
+### Step 2: Map a variable to marker feature
+
+One of the things Grammar of Graphics based libraries (such as **Gadfly** and **ggplot2** packages) make very easy to do is to map a variable to marker features. The attributes appearing as direct arguments of the `plot` are interpreted as aesthetics and can vary from one datapoint to the next (as x and y coordinates). Constant attributes that stay the same for all points we specify as part of the plot `Theme` (like `point_size`).
+
+#### <span style="color:orange"> **Transparency** </span>
+
+We can distinguish different `Species` on the plot by the `alpha` (transparency) of the points.
+
+```julia
+plot(iris, x = :SepalLength, y = :SepalWidth, alpha = :Species, Geom.point,
+      Theme(point_size = 4pt, default_color = "seagreen", alphas = [0.2, 0.5, 0.8]))
+```
+![Julia Scatterplot with Transparency](Images/Styling_Scatterplots/Julia_transparency.svg)
+
+
+#### <span style="color:orange"> **Shape** </span>
+
+`shape` is also a common way to help us to see relationship between two variables within different groups. Additionally, you can always change the shape of the points with the `point_shapes` property of a `Theme`.
+
+```julia
+plot(iris, x = :SepalLength, y = :SepalWidth, shape = :Species, Geom.point,
+      Theme(point_size = 4pt, default_color = "orange"))
+```
+![Julia Scatterplot with Different Shapes](Images/Styling_Scatterplots/Julia_shape.svg)
+
+
+#### <span style="color:orange"> **Size** </span>
+
+`size` works best with continuous variables, but we'll use it with the same descrete one for an example. We also explicitly set the range of the axis for consistent visuals.
+
+```julia
+plot(iris, x = :SepalLength, y = :SepalWidth, size = :Species, Geom.point,
+      Coord.cartesian(xmin=4.0, ymin=2.0, xmax=8.0, ymax=4.5),
+      Theme(default_color = colorant"#FC4E07"))
+```
+![Julia Scatterplot With Different Sizes](Images/Styling_Scatterplots/Julia_size.svg)
+
+#### <span style="color:orange"> **Color** </span>
+
+Last but not least, let's `color` these points depending on the variable `Species` in the `iris` dataset.
+
+```julia
+plot(iris, x = :SepalLength, y = :SepalWidth, color = :Species, Geom.point)
+```
+![Julia Scatterplot with different colors](Images/Styling_Scatterplots/Julia_color.svg)
+
+
+### Step 3: Find the comfortable themes
+
+**Gadfly** comes with only two built-in themes: `:default` and `:dark`.
+
+```julia
+Gadfly.with_theme(:dark) do
+  plot(iris, x = :SepalLength, y = :SepalWidth, color = :Species, shape = :Species, Geom.point,
+        style(point_size = 3pt))
+end
+```
+![Gadfly dark theme](Images/Styling_Scatterplots/Julia_theme_dark.svg)
+
+The `style` function preserves the currently active theme and overrides the provided attributes. That's one way you can build your own themes.
+
+
+### Step 4: Play with labels
+
+When we come up with labels better than the defaults, plots become easier to understand.
+
+#### <span style="color:orange"> **Basic Labelling** </span>
+
+First of all, we should provide better labels for the axis and give the plot a descriptive title.
+
+```julia
+plot(iris, x = :SepalLength, y = :SepalWidth, color = :Species, shape = :Species, Geom.point,
+        style(point_size = 3pt),
+        Guide.xlabel("Sepal Length"),
+        Guide.ylabel("Sepal Width"),
+        Guide.title("Sepal length vs. Sepal width"))
+```
+![Julia Scatterplot with Axis Lables](Images/Styling_Scatterplots/Julia_label_1.svg)
+
+
+#### <span style="color:orange"> **Title Font** </span>
+
+We can also change the appearance of the title and labels (text size, color and face).
+
+```julia
+plot(iris, x = :SepalLength, y = :SepalWidth, color = :Species, shape = :Species, Geom.point,
+        style(point_size = 3pt, major_label_font = "bold", major_label_font_size = 14pt, major_label_color = colorant"black"),
+        Guide.xlabel("Sepal Length"),
+        Guide.ylabel("Sepal Width"),
+        Guide.title("Sepal length vs. Sepal width"))
+```
+![Julia Scatterplot with Styled Title](Images/Styling_Scatterplots/Julia_label_2.svg)
+
+
+### Step 5: Show some patterns
+
+In addition to graphics directly representing the data, we can also add derived graphics, descriptive statistics in particular.
+
+#### <span style="color:orange"> **Linear Trend** </span>
+
+**Gadfly** lets us add a range of statistics to a plot with the `Stat` namespace. We'll add a linear trend line with 95% confedence band (by default) leveraging the `Stat.smooth` function with the `:lm` method (for linear model). We'll use a separate `layer` with `Geom.line` and `Geom.ribbon` for that.
+
+```julia
+plot(iris, x = :SepalLength, y = :SepalWidth, color = :Species, shape = :Species, Geom.point,
+        layer(Stat.smooth(method = :lm), Geom.line, Geom.ribbon),
+        style(point_size = 3pt),
+        Guide.xlabel("Sepal Length"),
+        Guide.ylabel("Sepal Width"),
+        Guide.title("Sepal length vs. Sepal width"))
+```
+![Julia Scatterplot with Linear Trend](Images/Styling_Scatterplots/Julia_linear_trend.svg)
+
 
 ## R
 
